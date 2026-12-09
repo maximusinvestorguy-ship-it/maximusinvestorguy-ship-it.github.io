@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parola — 12-Week Italian Vocabulary</title>
+  <style>
+    /* =====================================================================
+       WARM ITALIAN EDITORIAL DESIGN TOKENS
+       ===================================================================== */
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-warm: #F3EDE3;
+      --border-soft: #E5DDD0;
+      --border-mid: #D1C4B0;
+
+      --text-espresso: #2C241E;
+      --text-bark: #594B40;
+      --text-muted: #7B6B5E;
+
+      --terracotta: #C85A32;
+      --terracotta-dark: #A74623;
+      --terracotta-tint: #FDF2EC;
+
+      --olive: #3D5A45;
+      --olive-dark: #2E4534;
+      --olive-tint: #ECF2EE;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 8px rgba(44, 36, 30, 0.05);
+      --shadow-md: 0 10px 28px rgba(44, 36, 30, 0.08);
+
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--text-espresso);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       SHARED STUDY STAGE & MUTUALLY EXCLUSIVE VIEW PANELS
+       ===================================================================== */
+    .study-stage {
+      width: 100%;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* =====================================================================
+       HEADER & SPEECH CONTROLS
+       ===================================================================== */
+    .app-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background-color: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .site-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-espresso);
+    }
+
+    .site-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .audio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #9CA3AF;
+      flex-shrink: 0;
+    }
+
+    .status-dot.ready {
+      background-color: var(--olive);
+    }
+
+    .status-dot.none {
+      background-color: #D97706;
+    }
+
+    .voice-dropdown {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-espresso);
+      max-width: 210px;
+    }
+
+    .reload-voices-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-bark);
+      transition: all 0.15s ease;
+    }
+
+    .reload-voices-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .speed-toggle {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-espresso);
+      transition: all 0.15s ease;
+    }
+
+    .speed-toggle:hover {
+      border-color: var(--terracotta);
+    }
+
+    .speed-toggle.slow {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .notice-strip {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+    }
+
+    .notice-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .notice-box.show {
+      display: flex;
+    }
+
+    .notice-close {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400E;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .notice-close:hover {
+      background-color: rgba(146, 64, 14, 0.1);
+    }
+
+    /* =====================================================================
+       MAIN, UNIFIED STUDY CONTROL BAR & ACTIVE WEEK BANNER
+       ===================================================================== */
+    .main-container {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 22px 20px 48px;
+    }
+
+    .study-control-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .week-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .week-select-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .week-select {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-espresso);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .week-select:hover {
+      border-color: var(--terracotta);
+      background-color: var(--terracotta-tint);
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-bark);
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background-color: var(--bg-card);
+      color: var(--terracotta);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .week-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .week-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .week-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background-color: var(--terracotta-tint);
+      color: var(--terracotta);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .week-current-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-espresso);
+    }
+
+    .week-focus-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .week-done-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--olive);
+      background-color: var(--bg-card);
+      color: var(--olive);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .week-done-btn:hover {
+      background-color: var(--olive-tint);
+    }
+
+    .week-done-btn.is-done {
+      background-color: var(--olive);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       FLASHCARDS MODE
+       ===================================================================== */
+    .flashcard-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .deck-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-bark);
+    }
+
+    .shuffle-toggle {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--olive-tint);
+      color: var(--olive);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .shuffle-toggle:hover {
+      background-color: #DCE7DA;
+    }
+
+    .shuffle-toggle.shuffled {
+      background-color: var(--olive);
+      color: #FFFFFF;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 7px;
+      background-color: var(--bg-warm);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 5%;
+      background-color: var(--terracotta);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    /* 3D Flip Card */
+    .flip-scene {
+      perspective: 1300px;
+      width: 100%;
+      min-height: 410px;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-side {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .card-side-front {
+      background-color: var(--bg-card);
+    }
+
+    .card-side-back {
+      background-color: var(--olive);
+      border-color: var(--olive-dark);
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+    }
+
+    .side-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background-color: var(--terracotta-tint);
+      color: var(--terracotta);
+    }
+
+    .card-side-back .pill-tag {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .audio-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background-color: var(--olive-tint);
+      color: var(--olive);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .audio-pill-btn:hover {
+      background-color: var(--olive);
+      color: #FFFFFF;
+    }
+
+    .card-side-back .audio-pill-btn {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .card-side-back .audio-pill-btn:hover {
+      background-color: #FFFFFF;
+      color: var(--olive);
+    }
+
+    .audio-pill-btn.speaking,
+    .sentence-listen-btn.speaking {
+      box-shadow: 0 0 0 4px rgba(200, 90, 50, 0.35);
+      transform: scale(1.03);
+    }
+
+    .card-body-center {
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .side-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .card-side-back .side-kicker {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .flash-word-main {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.16;
+    }
+
+    .flash-phonetic {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-bark);
+    }
+
+    .card-side-back .flash-phonetic {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .context-panel {
+      margin-top: 14px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: left;
+      cursor: default;
+    }
+
+    .card-side-back .context-panel {
+      background-color: rgba(0, 0, 0, 0.16);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .context-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .context-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .card-side-back .context-tag {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .context-it-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--text-espresso);
+    }
+
+    .card-side-back .context-it-text {
+      color: #FFFFFF;
+    }
+
+    .context-en-text {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .usage-note-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      color: #FFFFFF;
+      text-align: left;
+    }
+
+    .sentence-listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .sentence-listen-btn:hover {
+      background-color: var(--terracotta-dark);
+    }
+
+    .card-side-back .sentence-listen-btn {
+      background-color: #FFFFFF;
+      color: var(--olive);
+    }
+
+    .card-side-back .sentence-listen-btn:hover {
+      background-color: var(--bg-cream);
+    }
+
+    .card-bottom-tip {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-side-back .card-bottom-tip {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .deck-controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-outline {
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-mid);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-espresso);
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-warm);
+    }
+
+    .btn-accent {
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--terracotta);
+      border: 1.5px solid var(--terracotta);
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--terracotta-dark);
+    }
+
+    /* =====================================================================
+       QUIZ MODE
+       ===================================================================== */
+    .quiz-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .quiz-top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .direction-toggle-group {
+      display: inline-flex;
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .dir-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-bark);
+      transition: all 0.15s ease;
+    }
+
+    .dir-btn.active {
+      background-color: var(--bg-card);
+      color: var(--terracotta);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-bark);
+    }
+
+    .stat-chip strong {
+      color: var(--text-espresso);
+    }
+
+    .stat-chip.streak strong {
+      color: var(--terracotta);
+    }
+
+    .quiz-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-prompt-box {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .quiz-prompt-word {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.2vw, 38px);
+      font-weight: 700;
+      color: var(--text-espresso);
+    }
+
+    .quiz-prompt-sub {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-cream);
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-espresso);
+      transition: all 0.15s ease;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--terracotta);
+      background-color: var(--terracotta-tint);
+    }
+
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-mid);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-bark);
+      flex-shrink: 0;
+    }
+
+    .quiz-option-btn.is-correct {
+      background-color: var(--olive-tint);
+      border-color: var(--olive);
+      color: var(--olive-dark);
+    }
+
+    .quiz-option-btn.is-correct .option-letter {
+      background-color: var(--olive);
+      border-color: var(--olive);
+      color: #FFFFFF;
+    }
+
+    .quiz-option-btn.is-wrong {
+      background-color: #FDECEA;
+      border-color: #C0392B;
+      color: #7E241B;
+    }
+
+    .quiz-option-btn.is-wrong .option-letter {
+      background-color: #C0392B;
+      border-color: #C0392B;
+      color: #FFFFFF;
+    }
+
+    .quiz-feedback-panel {
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-cream);
+    }
+
+    .quiz-feedback-panel.correct {
+      background-color: var(--olive-tint);
+      border-color: rgba(61, 90, 69, 0.35);
+    }
+
+    .quiz-feedback-panel.wrong {
+      background-color: #FDECEA;
+      border-color: rgba(192, 57, 43, 0.35);
+    }
+
+    .quiz-feedback-title {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .quiz-feedback-panel.correct .quiz-feedback-title {
+      color: var(--olive-dark);
+    }
+
+    .quiz-feedback-panel.wrong .quiz-feedback-title {
+      color: #8E281E;
+    }
+
+    .quiz-feedback-ex {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-espresso);
+    }
+
+    .quiz-next-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .quiz-summary-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-score-ring {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background-color: var(--olive-tint);
+      border: 3px solid var(--olive);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-pct {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--olive-dark);
+      line-height: 1.1;
+    }
+
+    .summary-frac {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-bark);
+    }
+
+    .summary-heading {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .summary-sub {
+      margin: 0 auto 22px;
+      max-width: 440px;
+      font-size: 14.5px;
+      color: var(--text-bark);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       WEEKLY WORD LIST MODE
+       ===================================================================== */
+    .weekly-list-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .weekly-list-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .weekly-list-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .word-item-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .word-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .word-item-it {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-espresso);
+    }
+
+    .word-item-phonetic {
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .word-item-en {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .word-item-note {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-bark);
+    }
+
+    .word-item-sentence {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .word-item-sentence-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .word-item-ex-it {
+      margin: 0;
+      font-size: 13px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text-espresso);
+    }
+
+    .word-item-ex-en {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-bark);
+    }
+
+    /* =====================================================================
+       FOOTER & TOAST
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-soft);
+      background-color: var(--bg-card);
+      padding: 16px 20px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast-host {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-banner {
+      background-color: var(--text-espresso);
+      color: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 640px) {
+      .card-side {
+        padding: 18px;
+      }
+      .deck-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .deck-controls .flip-center-btn {
+        grid-column: span 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-container">
+        <div class="brand-group">
+          <div class="brand-badge" aria-hidden="true">P</div>
+          <div>
+            <h1 class="site-title">Parola</h1>
+            <p class="site-sub">12-Week Beginner Italian Study Guide &bull; 20 words/week</p>
+          </div>
+        </div>
+
+        <div class="audio-toolbar" aria-label="Italian Audio Controls">
+          <span id="voice-status-dot" class="status-dot" title="Italian speech status"></span>
+          <label for="italian-voice-select" class="sr-only">Italian Voice</label>
+          <select id="italian-voice-select" class="voice-dropdown" onchange="handleVoiceChange(this.value)">
+            <option value="">Checking Italian voices...</option>
+          </select>
+          <button type="button" class="reload-voices-btn" onclick="reloadItalianVoices()" title="Reload Italian system voices">
+            &#8635; Reload
+          </button>
+          <button type="button" id="speed-btn" class="speed-toggle" onclick="togglePlaybackSpeed()">
+            Normal 0.92x
+          </button>
+        </div>
+      </div>
+
+      <div class="notice-strip">
+        <div id="speech-notice-box" class="notice-box" role="status">
+          <span id="speech-notice-text"></span>
+          <button type="button" class="notice-close" onclick="closeSpeechNotice()">Dismiss</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- Unified Study Mode & 12-Week Pull-Down Control Bar -->
+      <section class="study-control-card" aria-label="Study Controls and Week Selector">
+        <div class="mode-bar">
+          <div class="week-select-wrap">
+            <label for="week-select" class="week-select-label">Study Week</label>
+            <select id="week-select" class="week-select" aria-label="Select Study Week" onchange="selectWeek(Number(this.value))"></select>
+          </div>
+
+          <nav class="mode-switch" aria-label="Study Mode">
+            <button type="button" id="mode-flashcards-btn" class="mode-btn active" onclick="setStudyMode('flashcards')">
+              Flashcards
+            </button>
+            <button type="button" id="mode-quiz-btn" class="mode-btn" onclick="setStudyMode('quiz')">
+              Quiz
+            </button>
+            <button type="button" id="mode-wordlist-btn" class="mode-btn" onclick="setStudyMode('wordlist')">
+              Weekly Word List
+            </button>
+          </nav>
+        </div>
+
+        <div class="week-header-row">
+          <div class="week-title-group">
+            <span id="active-week-badge" class="week-badge">Week 1</span>
+            <h2 id="active-week-heading" class="week-current-heading">Greetings &amp; Everyday Politeness</h2>
+            <span id="active-week-focus" class="week-focus-label">20 beginner words</span>
+          </div>
+          <button type="button" id="mark-week-done-btn" class="week-done-btn" onclick="toggleWeekDone()">
+            Mark Week Done
+          </button>
+        </div>
+      </section>
+
+      <!-- Single Shared Study Stage -->
+      <div id="study-stage" class="study-stage">
+        <!-- Flashcards View -->
+        <section id="view-flashcards" class="view-panel active" aria-label="Flashcards Study View">
+          <div class="flashcard-stage">
+            <div class="deck-meta-bar">
+              <span id="card-counter-text">1 / 20</span>
+              <button type="button" id="shuffle-btn" class="shuffle-toggle" onclick="toggleShuffleDeck()">
+                Shuffle: Off
+              </button>
+            </div>
+
+            <div class="progress-bar-track">
+              <div id="deck-progress-fill" class="progress-bar-fill"></div>
+            </div>
+
+            <div id="flip-scene" class="flip-scene" role="button" tabindex="0" aria-label="Flip flashcard" onclick="flipCurrentCard()">
+              <div id="flip-card" class="flip-card">
+                <!-- Front: Italian -->
+                <div class="card-side card-side-front">
+                  <div class="side-top">
+                    <span id="front-week-pill" class="pill-tag">Week 1</span>
+                    <button type="button" id="front-word-audio" class="audio-pill-btn" onclick="event.stopPropagation(); speakCurrentWord(this);" title="Listen to word (Shortcut: W)">
+                      <span>&#128266;</span>
+                      <span>Word</span>
+                    </button>
+                  </div>
+
+                  <div class="card-body-center">
+                    <div class="side-kicker">Italiano</div>
+                    <h3 id="front-italian" class="flash-word-main">Ciao</h3>
+                    <p id="front-phonetic" class="flash-phonetic">/CHOW/</p>
+
+                    <div class="context-panel" onclick="event.stopPropagation();">
+                      <div class="context-top-line">
+                        <span class="context-tag">In contesto</span>
+                        <button type="button" id="front-sentence-audio" class="sentence-listen-btn" onclick="event.stopPropagation(); speakCurrentSentence(this);" title="Listen to example sentence (Shortcut: E)">
+                          <span>&#128266;</span>
+                          <span>Sentence</span>
+                        </button>
+                      </div>
+                      <p id="front-example-it" class="context-it-text">"Ciao, come stai oggi?"</p>
+                    </div>
+                  </div>
+
+                  <div class="card-bottom-tip">
+                    Click card or press <strong>Space</strong> to flip &bull; <strong>&larr;/&rarr;</strong> navigate &bull; <strong>W</strong> word &bull; <strong>E</strong> sentence
+                  </div>
+                </div>
+
+                <!-- Back: English, Notes & Full Translation -->
+                <div class="card-side card-side-back">
+                  <div class="side-top">
+                    <span id="back-week-pill" class="pill-tag">Week 1 &bull; English</span>
+                    <button type="button" id="back-word-audio" class="audio-pill-btn" onclick="event.stopPropagation(); speakCurrentWord(this);" title="Listen to word (Shortcut: W)">
+                      <span>&#128266;</span>
+                      <span>Word</span>
+                    </button>
+                  </div>
+
+                  <div class="card-body-center">
+                    <div class="side-kicker">English Meaning</div>
+                    <h3 id="back-english" class="flash-word-main">Hello / Bye (informal)</h3>
+
+                    <div class="context-panel" onclick="event.stopPropagation();">
+                      <div class="context-top-line">
+                        <span class="context-tag">Example &amp; Translation</span>
+                        <button type="button" id="back-sentence-audio" class="sentence-listen-btn" onclick="event.stopPropagation(); speakCurrentSentence(this);" title="Listen to example sentence (Shortcut: E)">
+                          <span>&#128266;</span>
+                          <span>Sentence</span>
+                        </button>
+                      </div>
+                      <p id="back-example-it" class="context-it-text">"Ciao, come stai oggi?"</p>
+                      <p id="back-example-en" class="context-en-text">"Hi, how are you doing today?"</p>
+                    </div>
+
+                    <div id="back-usage-note" class="usage-note-box"></div>
+                  </div>
+
+                  <div class="card-bottom-tip">
+                    Click card or press <strong>Space</strong> to flip back
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="deck-controls">
+              <button type="button" class="btn-outline" onclick="goPrevCard()">&larr; Previous</button>
+              <button type="button" class="btn-outline flip-center-btn" onclick="flipCurrentCard()">Flip Card</button>
+              <button type="button" class="btn-accent" onclick="goNextCard()">Next &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quiz View -->
+        <section id="view-quiz" class="view-panel" hidden aria-label="Weekly Quiz View">
+          <div class="quiz-stage">
+            <div class="quiz-top-controls">
+              <div class="direction-toggle-group" role="group" aria-label="Quiz Direction">
+                <button type="button" id="dir-it-en-btn" class="dir-btn active" onclick="setQuizDirection('it-to-en')">
+                  Italian &rarr; English
+                </button>
+                <button type="button" id="dir-en-it-btn" class="dir-btn" onclick="setQuizDirection('en-to-it')">
+                  English &rarr; Italian
+                </button>
+              </div>
+
+              <div class="quiz-stats-row">
+                <span id="quiz-progress-chip" class="stat-chip">Question <strong>1 / 20</strong></span>
+                <span id="quiz-score-chip" class="stat-chip">Score: <strong>0</strong></span>
+                <span id="quiz-streak-chip" class="stat-chip streak">Streak: <strong>0</strong></span>
+              </div>
+            </div>
+
+            <div class="progress-bar-track">
+              <div id="quiz-progress-fill" class="progress-bar-fill"></div>
+            </div>
+
+            <!-- Active Quiz Card -->
+            <div id="quiz-active-card" class="quiz-card">
+              <div class="quiz-card-top">
+                <span id="quiz-week-pill" class="pill-tag">Week 1 Quiz</span>
+                <button type="button" id="quiz-audio-btn" class="audio-pill-btn" onclick="speakQuizTarget(this)">
+                  <span>&#128266;</span>
+                  <span id="quiz-audio-label">Hear Italian</span>
+                </button>
+              </div>
+
+              <div class="quiz-prompt-box">
+                <div id="quiz-prompt-kicker" class="side-kicker">What does this Italian phrase mean?</div>
+                <h3 id="quiz-prompt-word" class="quiz-prompt-word">Ciao</h3>
+                <p id="quiz-prompt-sub" class="quiz-prompt-sub">/CHOW/</p>
+              </div>
+
+              <div id="quiz-options-grid" class="quiz-options-grid"></div>
+
+              <div id="quiz-feedback-panel" class="quiz-feedback-panel hidden">
+                <p id="quiz-feedback-title" class="quiz-feedback-title"></p>
+                <p id="quiz-feedback-ex" class="quiz-feedback-ex"></p>
+              </div>
+
+              <div id="quiz-next-row" class="quiz-next-row hidden">
+                <button type="button" id="quiz-next-btn" class="btn-accent" onclick="advanceQuizQuestion()">
+                  Next Question &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Quiz Completion Summary -->
+            <div id="quiz-summary-card" class="quiz-summary-card hidden">
+              <div class="summary-score-ring">
+                <span id="summary-pct" class="summary-pct">100%</span>
+                <span id="summary-frac" class="summary-frac">20 / 20</span>
+              </div>
+              <h3 id="summary-heading" class="summary-heading">Week 1 Quiz Complete!</h3>
+              <p id="summary-sub" class="summary-sub">Ottimo lavoro! You completed all 20 words for this week.</p>
+              <div class="summary-actions">
+                <button type="button" class="btn-accent" onclick="restartWeekQuiz()">Restart Week Quiz</button>
+                <button type="button" class="btn-outline" onclick="setStudyMode('flashcards')">Review Flashcards</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly Word List View -->
+        <section id="view-list" class="view-panel" hidden aria-label="Weekly Word List View">
+          <div class="weekly-list-header">
+            <h2 id="wordlist-heading" class="weekly-list-heading">Week 1 Vocabulary</h2>
+            <span id="wordlist-summary" class="weekly-list-sub">20 essential beginner words</span>
+          </div>
+          <div id="weekly-word-grid" class="word-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><strong>Parola</strong> &mdash; 240 curated beginner Italian words across 12 weeks.</span>
+        <span>Shortcuts: <strong>Space</strong> flip &bull; <strong>&larr;/&rarr;</strong> cards &bull; <strong>W</strong> word &bull; <strong>E</strong> sentence</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Host -->
+  <div id="toast-host" class="toast-host" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       1. 12-WEEK CURRICULUM & 240 BEGINNER ITALIAN VOCABULARY ENTRIES
+          (Exactly 20 entries per week across Week 1 .. Week 12)
+       ===================================================================== */
+    const WEEK_FOCUS = {
+      1: 'Greetings & Everyday Politeness',
+      2: 'Pronouns, People & Introductions',
+      3: 'Essential Verbs: Being, Having & Going',
+      4: 'Numbers 1–20 & Quantities',
+      5: 'Days, Months & Telling Time',
+      6: 'At the Bar, Café & Ordering Food',
+      7: 'Ingredients, Meals & Dining Out',
+      8: 'Getting Around, Travel & Directions',
+      9: 'Home, Family & Daily Objects',
+      10: 'Weather, Seasons & Nature',
+      11: 'Adjectives, Feelings & Descriptions',
+      12: 'Everyday Actions & Conversation Starters'
+    };
+
+    const VOCABULARY_240 = [
+      // ---------------- WEEK 1 (20 words) ----------------
+      { w: 1, it: 'Ciao', en: 'Hello / Bye (informal)', ph: 'CHOW', exIt: 'Ciao, come stai oggi?', exEn: 'Hi, how are you doing today?', note: 'Used with friends, family, and peers when arriving or leaving.' },
+      { w: 1, it: 'Buongiorno', en: 'Good morning / Good day', ph: 'bwon-JOHR-noh', exIt: 'Buongiorno, signora Rossi!', exEn: 'Good morning, Mrs. Rossi!', note: 'Standard polite greeting from morning until early afternoon.' },
+      { w: 1, it: 'Buonasera', en: 'Good evening / Good afternoon', ph: 'bwoh-nah-SEH-rah', exIt: 'Buonasera a tutti, benvenuti.', exEn: 'Good evening everyone, welcome.', note: 'Commonly used from late afternoon or around 4–5 PM onward.' },
+      { w: 1, it: 'Buonanotte', en: 'Good night', ph: 'bwoh-nah-NOHT-teh', exIt: 'Buonanotte e dormi bene.', exEn: 'Good night and sleep well.', note: 'Used at bedtime or when parting late at night.' },
+      { w: 1, it: 'Arrivederci', en: 'Goodbye', ph: 'ahr-ree-veh-DEHR-chee', exIt: 'Grazie dell’aiuto e arrivederci!', exEn: 'Thanks for the help and goodbye!', note: 'Polite standard farewell in shops, offices, and daily encounters.' },
+      { w: 1, it: 'Per favore', en: 'Please', ph: 'pehr fah-VOH-reh', exIt: 'Un caffè, per favore.', exEn: 'One coffee, please.', note: 'Placed at the end or beginning of polite requests.' },
+      { w: 1, it: 'Grazie', en: 'Thank you', ph: 'GRAHT-syeh', exIt: 'Grazie per il tuo tempo.', exEn: 'Thank you for your time.', note: 'Pronounced with a crisp "ts" sound in the middle.' },
+      { w: 1, it: 'Grazie mille', en: 'Thank you very much', ph: 'GRAHT-syeh MEEL-leh', exIt: 'Grazie mille per il regalo!', exEn: 'Thank you so much for the gift!', note: 'Literally "a thousand thanks"—warm and expressive.' },
+      { w: 1, it: 'Prego', en: 'You’re welcome / Go ahead', ph: 'PREH-goh', exIt: 'Prego, si accomodi pure.', exEn: 'You’re welcome, please have a seat.', note: 'Also used to invite someone to enter or speak first.' },
+      { w: 1, it: 'Scusa', en: 'Sorry / Excuse me (informal)', ph: 'SKOO-zah', exIt: 'Scusa, dov’è l’uscita?', exEn: 'Sorry, where is the exit?', note: 'Informal singular form used with someone you address as tu.' },
+      { w: 1, it: 'Scusi', en: 'Excuse me / Sorry (formal)', ph: 'SKOO-zee', exIt: 'Scusi, ha l’ora esatta?', exEn: 'Excuse me, do you have the exact time?', note: 'Polite form used with strangers, elders, or staff.' },
+      { w: 1, it: 'Mi dispiace', en: 'I’m sorry', ph: 'mee dees-PYAH-cheh', exIt: 'Mi dispiace per il ritardo.', exEn: 'I’m sorry for the delay.', note: 'Used when expressing regret or sympathy.' },
+      { w: 1, it: 'Sì', en: 'Yes', ph: 'SEE', exIt: 'Sì, capisco la domanda.', exEn: 'Yes, I understand the question.', note: 'Carries a written accent mark over the vowel.' },
+      { w: 1, it: 'No', en: 'No', ph: 'NOH', exIt: 'No, non ho fretta.', exEn: 'No, I’m not in a hurry.', note: 'Open "o" sound in standard Italian.' },
+      { w: 1, it: 'Come stai?', en: 'How are you? (informal)', ph: 'KOH-meh STAH-ee', exIt: 'Ciao Marco, come stai?', exEn: 'Hi Marco, how are you?', note: 'Friendly everyday check-in with acquaintances.' },
+      { w: 1, it: 'Come sta?', en: 'How are you? (formal)', ph: 'KOH-meh STAH', exIt: 'Buongiorno dottore, come sta?', exEn: 'Good morning doctor, how are you?', note: 'Respectful greeting using third-person singular Lei.' },
+      { w: 1, it: 'Bene', en: 'Well / Good', ph: 'BEH-neh', exIt: 'Sto molto bene, grazie.', exEn: 'I’m doing very well, thank you.', note: 'Works as both an adverb ("well") and a noun ("good").' },
+      { w: 1, it: 'Piacere', en: 'Nice to meet you / Pleasure', ph: 'pyah-CHEH-reh', exIt: 'Piacere di conoscerti, Elena.', exEn: 'Nice to meet you, Elena.', note: 'Short for "È un piacere" (It’s a pleasure).' },
+      { w: 1, it: 'Non capisco', en: 'I don’t understand', ph: 'nohn kah-PEES-koh', exIt: 'Scusa, non capisco questa parola.', exEn: 'Sorry, I don’t understand this word.', note: 'Essential beginner phrase when learning a new language.' },
+      { w: 1, it: 'Parli inglese?', en: 'Do you speak English?', ph: 'PAHR-lee een-GLEH-zeh', exIt: 'Scusi, parli inglese?', exEn: 'Excuse me, do you speak English?', note: 'Helpful question when traveling or practicing conversation.' },
+
+      // ---------------- WEEK 2 (20 words) ----------------
+      { w: 2, it: 'Io', en: 'I', ph: 'EE-oh', exIt: 'Io studio italiano la sera.', exEn: 'I study Italian in the evening.', note: 'Subject pronouns are often omitted because verb endings show the subject.' },
+      { w: 2, it: 'Tu', en: 'You (informal singular)', ph: 'TOO', exIt: 'Tu abiti qui vicino?', exEn: 'Do you live near here?', note: 'Used with friends, classmates, and children.' },
+      { w: 2, it: 'Lui', en: 'He', ph: 'LOO-ee', exIt: 'Lui lavora in centro.', exEn: 'He works downtown.', note: 'Masculine third-person singular pronoun.' },
+      { w: 2, it: 'Lei', en: 'She / You (formal)', ph: 'LEH-ee', exIt: 'Lei arriva alle nove.', exEn: 'She arrives at nine.', note: 'Capitalized "Lei" is also polite "you" in formal Italian.' },
+      { w: 2, it: 'Noi', en: 'We', ph: 'NOH-ee', exIt: 'Noi partiamo domani mattina.', exEn: 'We are leaving tomorrow morning.', note: 'First-person plural pronoun.' },
+      { w: 2, it: 'Voi', en: 'You (plural)', ph: 'VOH-ee', exIt: 'Voi venite alla festa?', exEn: 'Are you all coming to the party?', note: 'Used for addressing two or more people.' },
+      { w: 2, it: 'Loro', en: 'They', ph: 'LOH-roh', exIt: 'Loro abitano a Roma.', exEn: 'They live in Rome.', note: 'Third-person plural pronoun for people or things.' },
+      { w: 2, it: 'Il nome', en: 'The name', ph: 'eel NOH-meh', exIt: 'Il mio nome è Luca.', exEn: 'My name is Luca.', note: 'Masculine singular noun ("il").' },
+      { w: 2, it: 'Come ti chiami?', en: 'What is your name? (informal)', ph: 'KOH-meh tee KYAH-mee', exIt: 'Ciao, come ti chiami?', exEn: 'Hi, what’s your name?', note: 'Literally "How do you call yourself?"' },
+      { w: 2, it: 'Mi chiamo...', en: 'My name is...', ph: 'mee KYAH-moh', exIt: 'Mi chiamo Sofia e sono americana.', exEn: 'My name is Sofia and I am American.', note: 'Standard way to introduce yourself.' },
+      { w: 2, it: 'Di dove sei?', en: 'Where are you from?', ph: 'dee DOH-veh SEH-ee', exIt: 'Di dove sei esattamente?', exEn: 'Where are you from exactly?', note: 'Informal question asking about origin or hometown.' },
+      { w: 2, it: 'Sono di...', en: 'I am from...', ph: 'SOH-noh dee', exIt: 'Sono di Chicago.', exEn: 'I am from Chicago.', note: 'Follows with a city or region name.' },
+      { w: 2, it: 'L’amico', en: 'The male friend', ph: 'lah-MEE-koh', exIt: 'Paolo è un caro amico.', exEn: 'Paolo is a dear friend.', note: 'Uses "l’" before a vowel; plural is "gli amici".' },
+      { w: 2, it: 'L’amica', en: 'The female friend', ph: 'lah-MEE-kah', exIt: 'Chiara è la mia amica.', exEn: 'Chiara is my friend.', note: 'Feminine form; plural is "le amiche".' },
+      { w: 2, it: 'La persona', en: 'The person', ph: 'lah pehr-SOH-nah', exIt: 'È una persona molto gentile.', exEn: 'He/She is a very kind person.', note: 'Always grammatically feminine even when referring to a man.' },
+      { w: 2, it: 'La gente', en: 'People (in general)', ph: 'lah JEHN-teh', exIt: 'C’è molta gente in piazza.', exEn: 'There are lots of people in the square.', note: 'Singular feminine noun used collectively for people.' },
+      { w: 2, it: 'Il signore', en: 'The gentleman / Sir / Mr.', ph: 'eel seen-YOH-reh', exIt: 'Il signore aspetta fuori.', exEn: 'The gentleman is waiting outside.', note: 'Polite title for men.' },
+      { w: 2, it: 'La signora', en: 'The lady / Madam / Mrs.', ph: 'lah seen-YOH-rah', exIt: 'Buongiorno, signora.', exEn: 'Good morning, madam.', note: 'Polite title for women.' },
+      { w: 2, it: 'Chi?', en: 'Who?', ph: 'KEE', exIt: 'Chi ha chiuso la porta?', exEn: 'Who closed the door?', note: 'Question word; "ch" is pronounced like a hard "k".' },
+      { w: 2, it: 'Cosa?', en: 'What?', ph: 'KOH-zah', exIt: 'Cosa vuoi bere oggi?', exEn: 'What do you want to drink today?', note: 'Also commonly heard shortened to "Che cosa?" or "Che?".' },
+
+      // ---------------- WEEK 3 (20 words) ----------------
+      { w: 3, it: 'Essere', en: 'To be', ph: 'EHS-seh-reh', exIt: 'Voglio essere puntuale.', exEn: 'I want to be on time.', note: 'One of the two core auxiliary verbs in Italian.' },
+      { w: 3, it: 'Avere', en: 'To have', ph: 'ah-VEH-reh', exIt: 'È importante avere pazienza.', exEn: 'It is important to have patience.', note: 'The "h" is silent; used for age, hunger, thirst, and more.' },
+      { w: 3, it: 'Andare', en: 'To go', ph: 'ahn-DAH-reh', exIt: 'Dobbiamo andare adesso.', exEn: 'We have to go now.', note: 'Irregular verb ("vado, vai, va, andiamo, andate, vanno").' },
+      { w: 3, it: 'Fare', en: 'To do / To make', ph: 'FAH-reh', exIt: 'Cosa vuoi fare stasera?', exEn: 'What do you want to do tonight?', note: 'Used in many idioms like "fare colazione" (have breakfast).' },
+      { w: 3, it: 'Volere', en: 'To want', ph: 'voh-LEH-reh', exIt: 'Voglio imparare l’italiano.', exEn: 'I want to learn Italian.', note: 'Modal verb followed by an infinitive verb.' },
+      { w: 3, it: 'Potere', en: 'To be able to / Can', ph: 'poh-TEH-reh', exIt: 'Posso aiutarti con la valigia?', exEn: 'Can I help you with the suitcase?', note: 'Modal verb expressing ability or permission.' },
+      { w: 3, it: 'Dovere', en: 'To have to / Must', ph: 'doh-VEH-reh', exIt: 'Devo studiare dieci parole.', exEn: 'I have to study ten words.', note: 'Modal verb expressing obligation or necessity.' },
+      { w: 3, it: 'Sapere', en: 'To know (facts / how to)', ph: 'sah-PEH-reh', exIt: 'Non so dov’è il museo.', exEn: 'I don’t know where the museum is.', note: 'First-person singular is irregular: "so".' },
+      { w: 3, it: 'Conoscere', en: 'To know (people / places)', ph: 'koh-NOH-sheh-reh', exIt: 'Conosci bene questa città?', exEn: 'Do you know this city well?', note: 'Used for familiarity with people, places, or works.' },
+      { w: 3, it: 'Stare', en: 'To stay / To be (state/health)', ph: 'STAH-reh', exIt: 'Sto a casa tutto il giorno.', exEn: 'I’m staying home all day.', note: 'Used in "Come stai?" and for staying in a place.' },
+      { w: 3, it: 'Venire', en: 'To come', ph: 'veh-NEE-reh', exIt: 'Vieni con noi al cinema?', exEn: 'Are you coming with us to the movies?', note: 'Irregular verb indicating movement toward the speaker.' },
+      { w: 3, it: 'C’è', en: 'There is', ph: 'CHEH', exIt: 'C’è un bar qui vicino?', exEn: 'Is there a café near here?', note: 'Contraction of "ci è"; plural is "ci sono".' },
+      { w: 3, it: 'Ci sono', en: 'There are', ph: 'chee SOH-noh', exIt: 'Ci sono molti libri sul tavolo.', exEn: 'There are many books on the table.', note: 'Used when referring to multiple items or people.' },
+      { w: 3, it: 'Abitare', en: 'To live / To reside', ph: 'ah-bee-TAH-reh', exIt: 'Abito in un piccolo appartamento.', exEn: 'I live in a small apartment.', note: 'Regular "-are" verb for where you live.' },
+      { w: 3, it: 'Lavorare', en: 'To work', ph: 'lah-voh-RAH-reh', exIt: 'Lavoro in ufficio dal lunedì al venerdì.', exEn: 'I work in an office from Monday to Friday.', note: 'Regular "-are" verb.' },
+      { w: 3, it: 'Studiare', en: 'To study', ph: 'stoo-DYAH-reh', exIt: 'Studio l’italiano ogni giorno.', exEn: 'I study Italian every day.', note: 'Regular "-are" verb.' },
+      { w: 3, it: 'Parlare', en: 'To speak / To talk', ph: 'pahr-LAH-reh', exIt: 'Parliamo piano in classe.', exEn: 'We speak slowly in class.', note: 'Often paired with "italiano" or "con" (with).' },
+      { w: 3, it: 'Capire', en: 'To understand', ph: 'kah-PEE-reh', exIt: 'Capisco quasi tutto.', exEn: 'I understand almost everything.', note: 'Takes "-isc-" in singular and third-person plural present.' },
+      { w: 3, it: 'Credere', en: 'To believe / To think', ph: 'KREH-deh-reh', exIt: 'Credo che sia una bella idea.', exEn: 'I think it’s a good idea.', note: 'Regular "-ere" verb.' },
+      { w: 3, it: 'Trovare', en: 'To find', ph: 'troh-VAH-reh', exIt: 'Non riesco a trovare le chiavi.', exEn: 'I can’t find the keys.', note: 'Also means "to meet up" in "trovarsi".' },
+
+      // ---------------- WEEK 4 (20 words) ----------------
+      { w: 4, it: 'Zero', en: 'Zero', ph: 'DZEH-roh', exIt: 'La temperatura è zero gradi.', exEn: 'The temperature is zero degrees.', note: 'Starts with a voiced "dz" sound.' },
+      { w: 4, it: 'Uno', en: 'One / A / An', ph: 'OO-noh', exIt: 'Vorrei uno scontrino, grazie.', exEn: 'I would like one receipt, thanks.', note: 'Also serves as an indefinite article before masculine words.' },
+      { w: 4, it: 'Due', en: 'Two', ph: 'DOO-eh', exIt: 'Due biglietti per Milano, per favore.', exEn: 'Two tickets to Milan, please.', note: 'Invariable number—never changes form.' },
+      { w: 4, it: 'Tre', en: 'Three', ph: 'TREH', exIt: 'Ho tre fratelli.', exEn: 'I have three brothers.', note: 'Compounds like "ventitré" take an accent on the final "e".' },
+      { w: 4, it: 'Quattro', en: 'Four', ph: 'KWAHT-troh', exIt: 'Ci vediamo alle quattro.', exEn: 'See you at four.', note: 'Double "t" is held slightly longer.' },
+      { w: 4, it: 'Cinque', en: 'Five', ph: 'CHEEN-kweh', exIt: 'Aspetto solo cinque minuti.', exEn: 'I’ll wait just five minutes.', note: '"Ci" is soft like "ch", while "qu" is "kw".' },
+      { w: 4, it: 'Sei', en: 'Six', ph: 'SEH-ee', exIt: 'Il treno parte alle sei.', exEn: 'The train leaves at six.', note: 'Same spelling as the informal "you are" (sei).' },
+      { w: 4, it: 'Sette', en: 'Seven', ph: 'SEHT-teh', exIt: 'Apro la finestra alle sette.', exEn: 'I open the window at seven.', note: 'Double "t" distinguishes it from "sete" (thirst).' },
+      { w: 4, it: 'Otto', en: 'Eight', ph: 'OHT-toh', exIt: 'Il negozio apre alle otto.', exEn: 'The shop opens at eight.', note: 'Double "t" is clearly articulated.' },
+      { w: 4, it: 'Nove', en: 'Nine', ph: 'NOH-veh', exIt: 'La lezione inizia alle nove.', exEn: 'The lesson starts at nine.', note: 'Open "o" sound.' },
+      { w: 4, it: 'Dieci', en: 'Ten', ph: 'DYEH-chee', exIt: 'Ho studiato per dieci minuti.', exEn: 'I studied for ten minutes.', note: 'Two syllables in natural speech.' },
+      { w: 4, it: 'Undici', en: 'Eleven', ph: 'OON-dee-chee', exIt: 'Arrivo verso le undici.', exEn: 'I arrive around eleven.', note: 'Numbers 11–16 end in "-dici".' },
+      { w: 4, it: 'Dodici', en: 'Twelve', ph: 'DOH-dee-chee', exIt: 'Pranziamo alle dodici e mezza.', exEn: 'We have lunch at twelve thirty.', note: 'Also refers to noon when telling time.' },
+      { w: 4, it: 'Tredici', en: 'Thirteen', ph: 'TREH-dee-chee', exIt: 'Ci sono tredici sedie.', exEn: 'There are thirteen chairs.', note: 'Stress falls on the first syllable (TREH-dee-chee).' },
+      { w: 4, it: 'Quattordici', en: 'Fourteen', ph: 'kwaht-TOHR-dee-chee', exIt: 'Il volo parte alle quattordici.', exEn: 'The flight departs at fourteen (2:00 PM).', note: 'Common in 24-hour schedules and timetables.' },
+      { w: 4, it: 'Quindici', en: 'Fifteen', ph: 'KWEEN-dee-chee', exIt: 'Torno tra quindici minuti.', exEn: 'I’m back in fifteen minutes.', note: '"Quindici giorni" (fifteen days) often means two weeks.' },
+      { w: 4, it: 'Sedici', en: 'Sixteen', ph: 'SEH-dee-chee', exIt: 'Ha sedici anni.', exEn: 'He/She is sixteen years old.', note: 'Last of the "-dici" numbers.' },
+      { w: 4, it: 'Diciassette', en: 'Seventeen', ph: 'dee-chahs-SEHT-teh', exIt: 'Il numero fortunato è diciassette.', exEn: 'The lucky number is seventeen.', note: 'Numbers 17–19 start with "dici-".' },
+      { w: 4, it: 'Venti', en: 'Twenty', ph: 'VEHN-tee', exIt: 'Costa venti euro.', exEn: 'It costs twenty euros.', note: 'Drops its final vowel before "uno" or "otto" (ventuno, ventotto).' },
+      { w: 4, it: 'Quanto?', en: 'How much? / How many?', ph: 'KWAHN-toh', exIt: 'Quanto costa questo biglietto?', exEn: 'How much does this ticket cost?', note: 'Changes ending to match plural/gender ("quanti/quante").' },
+
+      // ---------------- WEEK 5 (20 words) ----------------
+      { w: 5, it: 'Lunedì', en: 'Monday', ph: 'loo-neh-DEE', exIt: 'Lunedì ricomincia la settimana.', exEn: 'Monday the week starts again.', note: 'Days of the week are not capitalized in Italian.' },
+      { w: 5, it: 'Martedì', en: 'Tuesday', ph: 'mahr-teh-DEE', exIt: 'Martedì ho lezione di musica.', exEn: 'Tuesday I have a music lesson.', note: 'Stress falls on the final accented "ì".' },
+      { w: 5, it: 'Mercoledì', en: 'Wednesday', ph: 'mehr-koh-leh-DEE', exIt: 'Mercoledì usciamo a cena.', exEn: 'Wednesday we go out for dinner.', note: 'Four syllables with stress on the last syllable.' },
+      { w: 5, it: 'Giovedì', en: 'Thursday', ph: 'joh-veh-DEE', exIt: 'Giovedì c’è il mercato.', exEn: 'Thursday there is the market.', note: '"Gi" is pronounced like the "j" in "joy".' },
+      { w: 5, it: 'Venerdì', en: 'Friday', ph: 'veh-nehr-DEE', exIt: 'Venerdì sera riposiamo.', exEn: 'Friday evening we rest.', note: 'Start of the weekend vibe.' },
+      { w: 5, it: 'Sabato', en: 'Saturday', ph: 'SAH-bah-toh', exIt: 'Sabato andiamo al mercato.', exEn: 'Saturday we go to the market.', note: 'Stress is on the first syllable (SAH-bah-toh).' },
+      { w: 5, it: 'Domenica', en: 'Sunday', ph: 'doh-MEH-nee-kah', exIt: 'La domenica pranziamo in famiglia.', exEn: 'On Sunday we have lunch with family.', note: 'Traditionally a relaxed family day.' },
+      { w: 5, it: 'La settimana', en: 'The week', ph: 'lah seht-tee-MAH-nah', exIt: 'Questa settimana ho molto da fare.', exEn: 'This week I have a lot to do.', note: 'Feminine singular noun ("la").' },
+      { w: 5, it: 'Il mese', en: 'The month', ph: 'eel MEH-zeh', exIt: 'Il mese prossimo andiamo al mare.', exEn: 'Next month we’re going to the sea.', note: 'Masculine noun; "s" between vowels can sound voiced.' },
+      { w: 5, it: 'L’anno', en: 'The year', ph: 'LAHN-noh', exIt: 'Buon anno nuovo a tutti!', exEn: 'Happy new year to everyone!', note: 'Double "n" sound.' },
+      { w: 5, it: 'Oggi', en: 'Today', ph: 'OHD-jee', exIt: 'Oggi fa molto caldo.', exEn: 'Today it is very hot.', note: 'Silent "h" at the start; "gg" is a soft "j".' },
+      { w: 5, it: 'Domani', en: 'Tomorrow', ph: 'doh-MAH-nee', exIt: 'Ci vediamo domani mattina.', exEn: 'See you tomorrow morning.', note: 'Also means "morning" in older/literary Italian.' },
+      { w: 5, it: 'Ieri', en: 'Yesterday', ph: 'YEH-ree', exIt: 'Ieri ho letto un bel libro.', exEn: 'Yesterday I read a good book.', note: 'Starts with a "y" glide sound.' },
+      { w: 5, it: 'Adesso', en: 'Now / Right now', ph: 'ah-DEHS-soh', exIt: 'Devo andare adesso.', exEn: 'I have to go now.', note: 'Synonymous with "ora" in everyday speech.' },
+      { w: 5, it: 'Dopo', en: 'After / Later', ph: 'DOH-poh', exIt: 'Ci sentiamo dopo, va bene?', exEn: 'We’ll talk later, okay?', note: 'Can work as an adverb ("later") or preposition ("after").' },
+      { w: 5, it: 'Prima', en: 'Before / First', ph: 'PREE-mah', exIt: 'Laviamoci le mani prima di mangiare.', exEn: 'Let’s wash our hands before eating.', note: 'Opposite of "dopo".' },
+      { w: 5, it: 'La mattina', en: 'The morning', ph: 'lah maht-TEE-nah', exIt: 'Studio meglio la mattina.', exEn: 'I study better in the morning.', note: 'Also "il mattino" in slightly more formal style.' },
+      { w: 5, it: 'La sera', en: 'The evening', ph: 'lah SEH-rah', exIt: 'La sera facciamo una passeggiata.', exEn: 'In the evening we take a walk.', note: 'Used for evening and night greeting ("buonasera").' },
+      { w: 5, it: 'Che ora è?', en: 'What time is it?', ph: 'keh OH-rah EH', exIt: 'Scusi, che ora è?', exEn: 'Excuse me, what time is it?', note: 'Also asked as "Che ore sono?"' },
+      { w: 5, it: 'Presto', en: 'Early / Soon', ph: 'PREH-stoh', exIt: 'A domani, a presto!', exEn: 'See you tomorrow, see you soon!', note: 'Common in the farewell "A presto!" (See you soon!).' },
+
+      // ---------------- WEEK 6 (20 words) ----------------
+      { w: 6, it: 'Il bar', en: 'The café / coffee bar', ph: 'eel BAHR', exIt: 'Ci fermiamo al bar per un caffè?', exEn: 'Shall we stop at the café for a coffee?', note: 'An Italian "bar" serves espresso, pastries, and drinks all day.' },
+      { w: 6, it: 'Il caffè', en: 'Coffee / Espresso', ph: 'eel kahf-FEH', exIt: 'Prendo un caffè al volo.', exEn: 'I’ll have a quick espresso.', note: 'Ordering "un caffè" gets you a short Italian espresso.' },
+      { w: 6, it: 'Il cappuccino', en: 'Cappuccino', ph: 'eel kahp-poo-CHEE-noh', exIt: 'Bevo un cappuccino a colazione.', exEn: 'I drink a cappuccino for breakfast.', note: 'Traditionally enjoyed in the morning rather than after meals.' },
+      { w: 6, it: 'L’acqua', en: 'Water', ph: 'LAHK-kwah', exIt: 'Una bottiglia d’acqua, per favore.', exEn: 'A bottle of water, please.', note: 'Ask for "naturale" (still) or "frizzante" (sparkling).' },
+      { w: 6, it: 'Il tè', en: 'Tea', ph: 'eel TEH', exIt: 'Vorrei un tè caldo con limone.', exEn: 'I would like a hot tea with lemon.', note: 'Short word with an accent mark.' },
+      { w: 6, it: 'Il succo', en: 'Juice', ph: 'eel SOOK-koh', exIt: 'Un succo d’arancia fresco, grazie.', exEn: 'A fresh orange juice, thanks.', note: 'Double "c" is a crisp "k" sound.' },
+      { w: 6, it: 'Il vino', en: 'Wine', ph: 'eel VEE-noh', exIt: 'Un bicchiere di vino rosso.', exEn: 'A glass of red wine.', note: 'Available as "rosso" (red) or "bianco" (white).' },
+      { w: 6, it: 'La birra', en: 'Beer', ph: 'lah BEER-rah', exIt: 'Prendiamo una birra piccola?', exEn: 'Shall we get a small beer?', note: 'Double "r" is rolled/trilled cleanly.' },
+      { w: 6, it: 'Il cornetto', en: 'Italian croissant / pastry', ph: 'eel kohr-NEHT-toh', exIt: 'Un cornetto alla crema, per favore.', exEn: 'A cream-filled cornetto, please.', note: 'Classic morning pastry alongside coffee.' },
+      { w: 6, it: 'La colazione', en: 'Breakfast', ph: 'lah koh-laht-SYOH-neh', exIt: 'Facciamo colazione alle otto.', exEn: 'We have breakfast at eight.', note: 'Usually sweet and light in Italy.' },
+      { w: 6, it: 'Il pranzo', en: 'Lunch', ph: 'eel PRAHN-dzoh', exIt: 'Il pranzo è pronto in tavola.', exEn: 'Lunch is ready on the table.', note: 'Often the main meal of the day.' },
+      { w: 6, it: 'La cena', en: 'Dinner', ph: 'lah CHEH-nah', exIt: 'A che ora è la cena?', exEn: 'What time is dinner?', note: '"C" before "e" is pronounced like "ch" in "check".' },
+      { w: 6, it: 'Il menu', en: 'The menu', ph: 'eel meh-NOO', exIt: 'Possiamo vedere il menu, per favore?', exEn: 'Can we see the menu, please?', note: 'Invariable masculine noun.' },
+      { w: 6, it: 'Il conto', en: 'The bill / check', ph: 'eel KOHN-toh', exIt: 'Scusi, il conto, per favore.', exEn: 'Excuse me, the bill, please.', note: 'Used at restaurants and cafés when ready to pay.' },
+      { w: 6, it: 'Il cameriere', en: 'The waiter', ph: 'eel kah-meh-RYEH-reh', exIt: 'Il cameriere ci porta l’acqua.', exEn: 'The waiter brings us the water.', note: 'Feminine form is "la cameriera".' },
+      { w: 6, it: 'La pizza', en: 'Pizza', ph: 'lah PEET-tsah', exIt: 'Stasera mangiamo una pizza margherita.', exEn: 'Tonight we’re eating a margherita pizza.', note: '"Zz" here is a sharp "ts" sound.' },
+      { w: 6, it: 'La pasta', en: 'Pasta', ph: 'lah PAH-stah', exIt: 'La pasta è al dente.', exEn: 'The pasta is al dente.', note: 'Both a mass noun and a specific dish.' },
+      { w: 6, it: 'Il gelato', en: 'Gelato / Ice cream', ph: 'eel jeh-LAH-toh', exIt: 'Prendiamo un gelato passeggiando?', exEn: 'Shall we get a gelato while walking?', note: 'Artisanal Italian gelato is denser and served slightly warmer.' },
+      { w: 6, it: 'Mangiare', en: 'To eat', ph: 'mahn-JAH-reh', exIt: 'Dove vogliamo mangiare stasera?', exEn: 'Where do we want to eat tonight?', note: 'Regular "-are" verb.' },
+      { w: 6, it: 'Bere', en: 'To drink', ph: 'BEH-reh', exIt: 'Cosa bevi con la pizza?', exEn: 'What are you drinking with the pizza?', note: 'Irregular verb ("bevo, bevi, beve, beviamo").' },
+
+      // ---------------- WEEK 7 (20 words) ----------------
+      { w: 7, it: 'Il pane', en: 'Bread', ph: 'eel PAH-neh', exIt: 'Compro il pane fresco dal fornaio.', exEn: 'I buy fresh bread from the baker.', note: 'Staple of the Italian table.' },
+      { w: 7, it: 'Il formaggio', en: 'Cheese', ph: 'eel fohr-MAHD-joh', exIt: 'Mi piace molto il formaggio locale.', exEn: 'I really like the local cheese.', note: 'Double "g" before "i" is a soft "j" sound.' },
+      { w: 7, it: 'La carne', en: 'Meat', ph: 'lah KAHR-neh', exIt: 'Non mangio molta carne.', exEn: 'I don’t eat much meat.', note: 'Feminine noun ("la").' },
+      { w: 7, it: 'Il pesce', en: 'Fish', ph: 'eel PEH-sheh', exIt: 'Il pesce fresco è ottimo qui.', exEn: 'The fresh fish is great here.', note: '"Sc" before "e" is pronounced like "sh" in "she".' },
+      { w: 7, it: 'La verdura', en: 'Vegetables', ph: 'lah vehr-DOO-rah', exIt: 'Mangiamo verdura di stagione.', exEn: 'We eat seasonal vegetables.', note: 'Often used collectively for vegetables.' },
+      { w: 7, it: 'La frutta', en: 'Fruit', ph: 'lah FROOT-tah', exIt: 'La frutta fresca è dolce.', exEn: 'Fresh fruit is sweet.', note: 'Double "t" sound.' },
+      { w: 7, it: 'La mela', en: 'Apple', ph: 'lah MEH-lah', exIt: 'Mangio una mela ogni pomeriggio.', exEn: 'I eat an apple every afternoon.', note: 'Feminine singular noun.' },
+      { w: 7, it: 'L’arancia', en: 'Orange', ph: 'lah-RAHN-jah', exIt: 'Spremo un’arancia per colazione.', exEn: 'I squeeze an orange for breakfast.', note: 'Uses "un’" with an apostrophe in feminine singular.' },
+      { w: 7, it: 'Il pomodoro', en: 'Tomato', ph: 'eel poh-moh-DOH-roh', exIt: 'Il sugo di pomodoro è semplice.', exEn: 'The tomato sauce is simple.', note: 'Literally "golden apple".' },
+      { w: 7, it: 'L’olio', en: 'Oil (olive oil)', ph: 'LOH-lyoh', exIt: 'Un filo d’olio extravergine d’oliva.', exEn: 'A drizzle of extra-virgin olive oil.', note: 'Essential pantry staple.' },
+      { w: 7, it: 'Il sale', en: 'Salt', ph: 'eel SAH-leh', exIt: 'Puoi passarmi il sale, per favore?', exEn: 'Can you pass me the salt, please?', note: 'Masculine noun.' },
+      { w: 7, it: 'Il pepe', en: 'Pepper', ph: 'eel PEH-peh', exIt: 'Un po’ di sale e pepe.', exEn: 'A little salt and pepper.', note: 'Often paired with "sale".' },
+      { w: 7, it: 'Lo zucchero', en: 'Sugar', ph: 'loh DZOOK-keh-roh', exIt: 'Prendi il caffè con lo zucchero?', exEn: 'Do you take coffee with sugar?', note: 'Uses "lo" because it starts with "z".' },
+      { w: 7, it: 'Il latte', en: 'Milk', ph: 'eel LAHT-teh', exIt: 'Metto un po’ di latte nel caffè.', exEn: 'I put a little milk in the coffee.', note: 'Double "t" sound.' },
+      { w: 7, it: 'L’uovo', en: 'Egg', ph: 'LWOH-voh', exIt: 'Faccio un uovo alla coque.', exEn: 'I’m making a soft-boiled egg.', note: 'Irregular plural: "le uova" (feminine plural).' },
+      { w: 7, it: 'Il riso', en: 'Rice', ph: 'eel REE-zoh', exIt: 'Prepariamo un risotto con il riso.', exEn: 'We’re making a risotto with the rice.', note: 'Also means "laughter" in another context.' },
+      { w: 7, it: 'La zuppa', en: 'Soup', ph: 'lah TSOOP-pah', exIt: 'La zuppa calda è perfetta d’inverno.', exEn: 'Hot soup is perfect in winter.', note: 'Double "p" sound.' },
+      { w: 7, it: 'Buon appetito', en: 'Enjoy your meal', ph: 'bwon ahp-peh-TEE-toh', exIt: 'Ecco la cena, buon appetito!', exEn: 'Here’s dinner, enjoy your meal!', note: 'Said right before starting to eat.' },
+      { w: 7, it: 'Senza', en: 'Without', ph: 'SEHN-tsah', exIt: 'Un caffè senza zucchero, grazie.', exEn: 'A coffee without sugar, thanks.', note: 'Preposition used frequently when ordering.' },
+      { w: 7, it: 'Con', en: 'With', ph: 'kohn', exIt: 'Pane con il burro.', exEn: 'Bread with butter.', note: 'Basic preposition that can combine with articles ("col", "con il").' },
+
+      // ---------------- WEEK 8 (20 words) ----------------
+      { w: 8, it: 'La stazione', en: 'The station', ph: 'lah staht-SYOH-neh', exIt: 'La stazione è a dieci minuti a piedi.', exEn: 'The station is a ten-minute walk.', note: '"Tione" ends with a crisp "tsyoh-neh" sound.' },
+      { w: 8, it: 'Il treno', en: 'The train', ph: 'eel TREH-noh', exIt: 'Il treno arriva sul binario due.', exEn: 'The train arrives on platform two.', note: 'Common way to travel between Italian cities.' },
+      { w: 8, it: 'L’autobus', en: 'The bus', ph: 'LOW-toh-boos', exIt: 'Prendo l’autobus numero dodici.', exEn: 'I take bus number twelve.', note: 'Invariable masculine noun.' },
+      { w: 8, it: 'Il taxi', en: 'The taxi', ph: 'eel TAHK-see', exIt: 'Chiamiamo un taxi per l’aeroporto?', exEn: 'Shall we call a taxi for the airport?', note: 'Invariable noun.' },
+      { w: 8, it: 'L’aeroporto', en: 'The airport', ph: 'lah-eh-roh-POHR-toh', exIt: 'Siamo arrivati all’aeroporto in tempo.', exEn: 'We arrived at the airport on time.', note: 'Feminine noun starting with a vowel.' },
+      { w: 8, it: 'Il biglietto', en: 'The ticket', ph: 'eel bee-LYEHT-toh', exIt: 'Hai convalidato il biglietto?', exEn: 'Did you validate the ticket?', note: '"Gli" sounds like a soft palatal "ly" in Italian.' },
+      { w: 8, it: 'L’albergo', en: 'The hotel', ph: 'lahl-BEHR-goh', exIt: 'Il nostro albergo è vicino al centro.', exEn: 'Our hotel is near the center.', note: 'Plural is "gli alberghi" (keeps the hard "g").' },
+      { w: 8, it: 'La strada', en: 'The street / road', ph: 'lah STRAH-dah', exIt: 'Questa strada porta al fiume.', exEn: 'This street leads to the river.', note: 'Feminine noun.' },
+      { w: 8, it: 'La via', en: 'The street / way', ph: 'lah VEE-ah', exIt: 'Abito in via Garibaldi.', exEn: 'I live on Garibaldi Street.', note: 'Used in street addresses.' },
+      { w: 8, it: 'La piazza', en: 'The square', ph: 'lah PYAHT-tsah', exIt: 'Ci incontriamo in piazza alle cinque.', exEn: 'We’re meeting in the square at five.', note: 'Heart of many Italian towns and neighborhoods.' },
+      { w: 8, it: 'A destra', en: 'To the right', ph: 'ah DEH-strah', exIt: 'Gira a destra in fondo alla via.', exEn: 'Turn right at the end of the street.', note: 'Useful direction phrase.' },
+      { w: 8, it: 'A sinistra', en: 'To the left', ph: 'ah see-NEE-strah', exIt: 'La farmacia è a sinistra.', exEn: 'The pharmacy is on the left.', note: 'Useful direction phrase.' },
+      { w: 8, it: 'Dritto', en: 'Straight (ahead)', ph: 'DREET-toh', exIt: 'Vai sempre dritto per duecento metri.', exEn: 'Go straight ahead for two hundred meters.', note: 'Often heard as "sempre dritto".' },
+      { w: 8, it: 'Vicino', en: 'Near / Close by', ph: 'vee-CHEE-noh', exIt: 'Il supermercato è molto vicino.', exEn: 'The supermarket is very close.', note: 'Often followed by "a" ("vicino a").' },
+      { w: 8, it: 'Lontano', en: 'Far / Far away', ph: 'lohn-TAH-noh', exIt: 'La stazione non è lontana.', exEn: 'The station is not far.', note: 'Opposite of "vicino".' },
+      { w: 8, it: 'Dov’è?', en: 'Where is?', ph: 'doh-VEH', exIt: 'Scusi, dov’è il bagno?', exEn: 'Excuse me, where is the restroom?', note: 'Contraction of "dove è".' },
+      { w: 8, it: 'Arrivare', en: 'To arrive', ph: 'ahr-ree-VAH-reh', exIt: 'A che ora arrivate?', exEn: 'What time do you arrive?', note: 'Takes "essere" in compound past tenses.' },
+      { w: 8, it: 'Partire', en: 'To leave / To depart', ph: 'pahr-TEE-reh', exIt: 'Partiamo domani alle sette.', exEn: 'We’re leaving tomorrow at seven.', note: 'Regular "-ire" verb.' },
+      { w: 8, it: 'La valigia', en: 'The suitcase', ph: 'lah vah-LEE-jah', exIt: 'Ho già fatto la valigia.', exEn: 'I’ve already packed the suitcase.', note: 'Plural is "le valigie".' },
+      { w: 8, it: 'Il passaporto', en: 'The passport', ph: 'eel pahs-sah-POHR-toh', exIt: 'Tieni il passaporto nella borsa.', exEn: 'Keep the passport in the bag.', note: 'Double "s" sound.' },
+
+      // ---------------- WEEK 9 (20 words) ----------------
+      { w: 9, it: 'La casa', en: 'The house / home', ph: 'lah KAH-zah', exIt: 'Torno a casa alle sei.', exEn: 'I’m going home at six.', note: '"A casa" means "home" without an article.' },
+      { w: 9, it: 'La stanza', en: 'The room', ph: 'lah STAHN-tsah', exIt: 'La mia stanza ha una bella finestra.', exEn: 'My room has a nice window.', note: 'Also means "hotel room".' },
+      { w: 9, it: 'La cucina', en: 'The kitchen', ph: 'lah koo-CHEE-nah', exIt: 'Prepariamo la cena in cucina.', exEn: 'We’re making dinner in the kitchen.', note: 'Also means "cuisine" or "cooking".' },
+      { w: 9, it: 'Il bagno', en: 'The bathroom / restroom', ph: 'eel BAH-nyoh', exIt: 'Dov’è il bagno, per favore?', exEn: 'Where is the bathroom, please?', note: '"Gn" is pronounced like "ny" in "canyon".' },
+      { w: 9, it: 'La porta', en: 'The door', ph: 'lah POHR-tah', exIt: 'Per favore, chiudi la porta.', exEn: 'Please close the door.', note: 'Feminine noun.' },
+      { w: 9, it: 'La finestra', en: 'The window', ph: 'lah fee-NEH-strah', exIt: 'Apro la finestra per far entrare aria.', exEn: 'I’m opening the window to let air in.', note: 'Feminine noun.' },
+      { w: 9, it: 'Il tavolo', en: 'The table', ph: 'eel TAH-voh-loh', exIt: 'Il libro è sul tavolo.', exEn: 'The book is on the table.', note: 'Stress is on the first syllable (TAH-voh-loh).' },
+      { w: 9, it: 'La sedia', en: 'The chair', ph: 'lah SEH-dyah', exIt: 'Prendi una sedia e siediti.', exEn: 'Grab a chair and sit down.', note: 'Feminine noun.' },
+      { w: 9, it: 'Il letto', en: 'The bed', ph: 'eel LEHT-toh', exIt: 'Vado a letto presto stasera.', exEn: 'I’m going to bed early tonight.', note: 'Double "t" sound.' },
+      { w: 9, it: 'La famiglia', en: 'The family', ph: 'lah fah-MEE-lyah', exIt: 'La mia famiglia è molto unita.', exEn: 'My family is very close-knit.', note: 'Plural is "le famiglie".' },
+      { w: 9, it: 'La madre', en: 'The mother', ph: 'lah MAH-dreh', exIt: 'Mia madre cucina benissimo.', exEn: 'My mother cooks wonderfully.', note: 'Drops article with singular unmodified family nouns ("mia madre").' },
+      { w: 9, it: 'Il padre', en: 'The father', ph: 'eel PAH-dreh', exIt: 'Mio padre legge il giornale.', exEn: 'My father reads the newspaper.', note: 'Masculine singular noun.' },
+      { w: 9, it: 'Il fratello', en: 'The brother', ph: 'eel frah-TEHL-loh', exIt: 'Mio fratello vive a Torino.', exEn: 'My brother lives in Turin.', note: 'Double "l" sound.' },
+      { w: 9, it: 'La sorella', en: 'The sister', ph: 'lah soh-REHL-lah', exIt: 'Mia sorella suona il pianoforte.', exEn: 'My sister plays the piano.', note: 'Double "l" sound.' },
+      { w: 9, it: 'Il figlio', en: 'The son', ph: 'eel FEE-lyoh', exIt: 'Il loro figlio va a scuola.', exEn: 'Their son goes to school.', note: 'Feminine counterpart is "la figlia" (daughter).' },
+      { w: 9, it: 'Il libro', en: 'The book', ph: 'eel LEE-broh', exIt: 'Sto leggendo un libro interessante.', exEn: 'I’m reading an interesting book.', note: 'Plural is "i libri".' },
+      { w: 9, it: 'La penna', en: 'The pen', ph: 'lah PEHN-nah', exIt: 'Hai una penna da prestarmi?', exEn: 'Do you have a pen to lend me?', note: 'Double "n" sound.' },
+      { w: 9, it: 'Il telefono', en: 'The telephone / phone', ph: 'eel teh-LEH-foh-noh', exIt: 'Il telefono è sul tavolo.', exEn: 'The phone is on the table.', note: 'Stress falls on "LEH".' },
+      { w: 9, it: 'La chiave', en: 'The key', ph: 'lah KYAH-veh', exIt: 'Non trovo la chiave di casa.', exEn: 'I can’t find the house key.', note: '"Chi" is a hard "k" sound.' },
+      { w: 9, it: 'I soldi', en: 'Money', ph: 'ee SOHL-dee', exIt: 'Non ho abbastanza soldi contanti.', exEn: 'I don’t have enough cash.', note: 'Usually used in the plural ("i soldi").' },
+
+      // ---------------- WEEK 10 (20 words) ----------------
+      { w: 10, it: 'Il tempo', en: 'Weather / Time', ph: 'eel TEHM-poh', exIt: 'Che tempo fa oggi?', exEn: 'What’s the weather like today?', note: 'Means both "weather" and "time" depending on context.' },
+      { w: 10, it: 'Il sole', en: 'The sun', ph: 'eel SOH-leh', exIt: 'Oggi c’è un bel sole.', exEn: 'Today there is nice sunshine.', note: 'Open "o" sound.' },
+      { w: 10, it: 'La pioggia', en: 'The rain', ph: 'lah PYOHD-jah', exIt: 'Prendi l’ombrello per la pioggia.', exEn: 'Take the umbrella for the rain.', note: 'Feminine noun.' },
+      { w: 10, it: 'Il vento', en: 'The wind', ph: 'eel VEHN-toh', exIt: 'C’è un po’ di vento stamattina.', exEn: 'There’s a bit of wind this morning.', note: 'Masculine noun.' },
+      { w: 10, it: 'La neve', en: 'The snow', ph: 'lah NEH-veh', exIt: 'In montagna c’è molta neve.', exEn: 'In the mountains there is lots of snow.', note: 'Feminine noun.' },
+      { w: 10, it: 'Il cielo', en: 'The sky', ph: 'eel CHEH-loh', exIt: 'Il cielo è azzurro e limpido.', exEn: 'The sky is blue and clear.', note: 'Plural is "i cieli".' },
+      { w: 10, it: 'Il mare', en: 'The sea', ph: 'eel MAH-reh', exIt: 'D’estate andiamo spesso al mare.', exEn: 'In summer we often go to the sea.', note: 'Very common phrase: "al mare" (to the beach/sea).' },
+      { w: 10, it: 'La montagna', en: 'The mountain', ph: 'lah mohn-TAH-nyah', exIt: 'Ci piace camminare in montagna.', exEn: 'We like walking in the mountains.', note: 'Uses "gn" sound.' },
+      { w: 10, it: 'L’albero', en: 'The tree', ph: 'LAHL-beh-roh', exIt: 'C’è un grande albero nel cortile.', exEn: 'There is a big tree in the courtyard.', note: 'Stress is on the first syllable.' },
+      { w: 10, it: 'Il fiore', en: 'The flower', ph: 'eel FYOH-reh', exIt: 'I fiori profumano in primavera.', exEn: 'The flowers smell fragrant in spring.', note: 'Plural is "i fiori".' },
+      { w: 10, it: 'La primavera', en: 'Spring', ph: 'lah pree-mah-VEH-rah', exIt: 'In primavera le giornate si allungano.', exEn: 'In spring the days get longer.', note: 'Seasons are lowercase in Italian.' },
+      { w: 10, it: 'L’estate', en: 'Summer', ph: 'leh-STAH-teh', exIt: 'L’estate qui è calda e soleggiata.', exEn: 'Summer here is warm and sunny.', note: 'Feminine noun starting with a vowel.' },
+      { w: 10, it: 'L’autunno', en: 'Autumn / Fall', ph: 'low-TOON-noh', exIt: 'In autunno le foglie cambiano colore.', exEn: 'In autumn the leaves change color.', note: 'Double "n" sound.' },
+      { w: 10, it: 'L’inverno', en: 'Winter', ph: 'leen-VEHR-noh', exIt: 'In inverno fa più freddo.', exEn: 'In winter it is colder.', note: 'Masculine noun starting with a vowel.' },
+      { w: 10, it: 'Caldo', en: 'Hot / Warm', ph: 'KAHL-doh', exIt: 'Ho caldo, apri la finestra?', exEn: 'I’m warm, will you open the window?', note: '"Avere caldo" means "to feel hot/warm".' },
+      { w: 10, it: 'Freddo', en: 'Cold', ph: 'FREHD-doh', exIt: 'Oggi fa proprio freddo.', exEn: 'Today it’s really cold.', note: '"Fa freddo" describes cold weather.' },
+      { w: 10, it: 'L’acqua fresca', en: 'Cool / cold water', ph: 'LAHK-kwah FREH-skah', exIt: 'Bevo un bicchiere d’acqua fresca.', exEn: 'I’m drinking a glass of cool water.', note: 'Plural of "fresca" is "fresche" (keeps hard "k").' },
+      { w: 10, it: 'Il parco', en: 'The park', ph: 'eel PAHR-koh', exIt: 'Corriamo nel parco la mattina.', exEn: 'We run in the park in the morning.', note: 'Plural is "i parchi".' },
+      { w: 10, it: 'La città', en: 'The city', ph: 'lah cheet-TAH', exIt: 'È una città storica e vivace.', exEn: 'It is a historic and lively city.', note: 'Accent on the final "à"; plural is "le città".' },
+      { w: 10, it: 'Il paese', en: 'The town / village / country', ph: 'eel pah-EH-zeh', exIt: 'Il paese è piccolo ma accogliente.', exEn: 'The town is small but welcoming.', note: 'Can mean small town or country/nation.' },
+
+      // ---------------- WEEK 11 (20 words) ----------------
+      { w: 11, it: 'Bello', en: 'Nice / Beautiful / Good-looking', ph: 'BEHL-loh', exIt: 'Che bel giorno oggi!', exEn: 'What a nice day today!', note: 'Shortens to "bel" before masculine singular consonant words.' },
+      { w: 11, it: 'Brutto', en: 'Ugly / Bad (weather)', ph: 'BROOT-toh', exIt: 'Oggi c’è brutto tempo.', exEn: 'Today there is bad weather.', note: 'Opposite of "bello".' },
+      { w: 11, it: 'Buono', en: 'Good / Tasty', ph: 'BWOH-noh', exIt: 'Questo dolce è davvero buono.', exEn: 'This dessert is really good.', note: 'Often describes food and taste.' },
+      { w: 11, it: 'Cattivo', en: 'Bad / Mean', ph: 'kaht-TEE-voh', exIt: 'Non è un film cattivo.', exEn: 'It’s not a bad movie.', note: 'Used for behavior, taste, or quality.' },
+      { w: 11, it: 'Grande', en: 'Big / Large / Great', ph: 'GRAHN-deh', exIt: 'Abbiamo una casa grande.', exEn: 'We have a big house.', note: 'Can also mean "grown-up" or "great".' },
+      { w: 11, it: 'Piccolo', en: 'Small / Little', ph: 'PEEK-koh-loh', exIt: 'Il caffè italiano è piccolo.', exEn: 'Italian coffee is small.', note: 'Also used for younger siblings or small children.' },
+      { w: 11, it: 'Nuovo', en: 'New', ph: 'NWOH-voh', exIt: 'Ho comprato un telefono nuovo.', exEn: 'I bought a new phone.', note: 'Adjective ending in "-o/-a/-i/-e".' },
+      { w: 11, it: 'Vecchio', en: 'Old', ph: 'VEHK-kyoh', exIt: 'È un vecchio amico di scuola.', exEn: 'He’s an old school friend.', note: '"Ch" is a hard "k" sound.' },
+      { w: 11, it: 'Facile', en: 'Easy', ph: 'FAH-chee-leh', exIt: 'Questo esercizio è facile.', exEn: 'This exercise is easy.', note: 'Same form for masculine and feminine singular ("facili" plural).' },
+      { w: 11, it: 'Difficile', en: 'Difficult / Hard', ph: 'deef-FEE-chee-leh', exIt: 'La pronuncia non è difficile.', exEn: 'Pronunciation is not difficult.', note: 'Double "f" and double "l".' },
+      { w: 11, it: 'Gentile', en: 'Kind / Polite', ph: 'jen-TEE-leh', exIt: 'Grazie, sei molto gentile.', exEn: 'Thank you, you are very kind.', note: 'Common adjective for polite people.' },
+      { w: 11, it: 'Contento', en: 'Happy / Glad', ph: 'kohn-TEHN-toh', exIt: 'Sono contento di vederti.', exEn: 'I’m glad to see you.', note: 'Agrees in gender and number with the subject.' },
+      { w: 11, it: 'Stanco', en: 'Tired', ph: 'STAHN-koh', exIt: 'Stasera sono un po’ stanco.', exEn: 'Tonight I’m a bit tired.', note: 'Plural is "stanchi / stanche".' },
+      { w: 11, it: 'Pronto', en: 'Ready', ph: 'PROHN-toh', exIt: 'Sei pronto per uscire?', exEn: 'Are you ready to go out?', note: 'Also how people answer the phone ("Pronto?").' },
+      { w: 11, it: 'Aperto', en: 'Open', ph: 'ah-PEHR-toh', exIt: 'Il museo è aperto fino alle sei.', exEn: 'The museum is open until six.', note: 'Opposite of "chiuso" (closed).' },
+      { w: 11, it: 'Chiuso', en: 'Closed', ph: 'KYOO-zoh', exIt: 'La domenica il negozio è chiuso.', exEn: 'On Sunday the shop is closed.', note: 'Opposite of "aperto".' },
+      { w: 11, it: 'Pieno', en: 'Full', ph: 'PYEH-noh', exIt: 'Il treno è pieno di gente.', exEn: 'The train is full of people.', note: 'Opposite of "vuoto" (empty).' },
+      { w: 11, it: 'Vuoto', en: 'Empty', ph: 'VWOH-toh', exIt: 'La bottiglia è vuota.', exEn: 'The bottle is empty.', note: 'Opposite of "pieno".' },
+      { w: 11, it: 'Molto', en: 'Very / Much / A lot', ph: 'MOHL-toh', exIt: 'Mi piace molto questo posto.', exEn: 'I really like this place.', note: 'Acts as an adverb ("very") or quantifier ("much/many").' },
+      { w: 11, it: 'Poco', en: 'Little / Not much', ph: 'POH-koh', exIt: 'Parlo solo un po’ d’italiano.', exEn: 'I speak only a little Italian.', note: 'Shortens to "po’" in "un po’" (a little).' },
+
+      // ---------------- WEEK 12 (20 words) ----------------
+      { w: 12, it: 'Leggere', en: 'To read', ph: 'LEHD-jeh-reh', exIt: 'Leggo un articolo ogni mattina.', exEn: 'I read an article every morning.', note: 'Double "g" before "e" is a soft "j" sound.' },
+      { w: 12, it: 'Scrivere', en: 'To write', ph: 'SKREE-veh-reh', exIt: 'Scrivo una breve email.', exEn: 'I’m writing a short email.', note: 'Regular "-ere" verb in present tense.' },
+      { w: 12, it: 'Ascoltare', en: 'To listen (to)', ph: 'ahs-kohl-TAH-reh', exIt: 'Ascolto la musica mentre cammino.', exEn: 'I listen to music while walking.', note: 'Does not require "to" in Italian ("ascolto la radio").' },
+      { w: 12, it: 'Guardare', en: 'To look at / To watch', ph: 'gwahr-DAH-reh', exIt: 'Guardiamo un film insieme stasera.', exEn: 'We’re watching a movie together tonight.', note: 'Direct object without a preposition.' },
+      { w: 12, it: 'Comprare', en: 'To buy', ph: 'kohm-PRAH-reh', exIt: 'Compro la frutta al mercato.', exEn: 'I buy fruit at the market.', note: 'Regular "-are" verb.' },
+      { w: 12, it: 'Pagare', en: 'To pay', ph: 'pah-GAH-reh', exIt: 'Posso pagare con la carta?', exEn: 'Can I pay by card?', note: 'Adds an "h" before "i" or "e" to keep the hard "g" sound.' },
+      { w: 12, it: 'Aiutare', en: 'To help', ph: 'ah-yoo-TAH-reh', exIt: 'Mi puoi aiutare un attimo?', exEn: 'Can you help me for a second?', note: 'Regular "-are" verb.' },
+      { w: 12, it: 'Aspettare', en: 'To wait (for)', ph: 'ahs-peht-TAH-reh', exIt: 'Ti aspetto alla fermata.', exEn: 'I’m waiting for you at the stop.', note: 'Double "t" sound.' },
+      { w: 12, it: 'Cercare', en: 'To look for / To search', ph: 'chehr-KAH-reh', exIt: 'Cerco un posto tranquillo.', exEn: 'I’m looking for a quiet spot.', note: 'Direct object ("cerco un taxi", not "for").' },
+      { w: 12, it: 'Chiedere', en: 'To ask', ph: 'KYEH-deh-reh', exIt: 'Posso chiederti un favore?', exEn: 'Can I ask you a favor?', note: 'Irregular past participle ("chiesto").' },
+      { w: 12, it: 'Rispondere', en: 'To answer / To reply', ph: 'rees-POHN-deh-reh', exIt: 'Rispondo subito al messaggio.', exEn: 'I’m replying to the message right away.', note: 'Irregular past participle ("risposto").' },
+      { w: 12, it: 'Iniziare', en: 'To start / To begin', ph: 'ee-neet-SYAH-reh', exIt: 'Il corso inizia lunedì prossimo.', exEn: 'The course starts next Monday.', note: 'Similar in meaning to "cominciare".' },
+      { w: 12, it: 'Finire', en: 'To finish / To end', ph: 'fee-NEE-reh', exIt: 'Finisco di lavorare alle cinque.', exEn: 'I finish work at five.', note: 'Uses "-isc-" in singular and third-person plural present.' },
+      { w: 12, it: 'Aprire', en: 'To open', ph: 'ah-PREE-reh', exIt: 'Apriamo le finestre.', exEn: 'Let’s open the windows.', note: 'Irregular past participle ("aperto").' },
+      { w: 12, it: 'Chiudere', en: 'To close', ph: 'KYOO-deh-reh', exIt: 'Chiudi la porta quando esci.', exEn: 'Close the door when you leave.', note: 'Irregular past participle ("chiuso").' },
+      { w: 12, it: 'Andiamo!', en: 'Let’s go!', ph: 'ahn-DYAH-moh', exIt: 'È tardi, andiamo!', exEn: 'It’s late, let’s go!', note: 'Energizing first-person plural call to action.' },
+      { w: 12, it: 'Va bene', en: 'Okay / Sounds good', ph: 'vah BEH-neh', exIt: 'Ci vediamo alle sei. — Va bene!', exEn: 'See you at six. — Sounds good!', note: 'One of the most common everyday agreement phrases.' },
+      { w: 12, it: 'Forse', en: 'Maybe / Perhaps', ph: 'FOHR-seh', exIt: 'Forse piove nel pomeriggio.', exEn: 'Maybe it’ll rain in the afternoon.', note: 'Useful when plans aren’t certain.' },
+      { w: 12, it: 'Sempre', en: 'Always', ph: 'SEHM-preh', exIt: 'Prendo sempre il caffè amaro.', exEn: 'I always have unsweetened coffee.', note: 'Opposite of "mai" (never).' },
+      { w: 12, it: 'In bocca al lupo!', en: 'Good luck!', ph: 'een BOHK-kah ahl LOO-poh', exIt: 'Hai l’esame oggi? In bocca al lupo!', exEn: 'You have the exam today? Good luck!', note: 'Traditional Italian good-luck idiom; reply is "Crepi!"' }
+    ];
+
+    /* =====================================================================
+       2. STORAGE KEYS & APPLICATION STATE
+       ===================================================================== */
+    const STORAGE_KEYS = {
+      COMPLETED_WEEKS: 'parola_12w_completed_weeks_v1',
+      VOICE_URI: 'parola_12w_voice_uri_v1',
+      SLOW_SPEED: 'parola_12w_slow_speed_v1'
+    };
+
+    const state = {
+      selectedWeek: 1,         // 1..12
+      studyMode: 'flashcards', // 'flashcards' | 'quiz' | 'wordlist'
+      cardIndex: 0,
+      flipped: false,
+      shuffled: false,
+      deckOrder: [],           // indices into current week's 20 words
+      completedWeeks: [],      // e.g. [1, 2]
+      italianVoices: [],
+      selectedVoiceURI: '',
+      slowSpeed: false,
+      activeSpeakBtn: null,
+      noticeDismissed: false,
+      quiz: {
+        direction: 'it-to-en', // 'it-to-en' | 'en-to-it'
+        questions: [],
+        qIndex: 0,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        answered: false,
+        selectedOptionIdx: -1,
+        finished: false
+      }
+    };
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function initStateFromStorage() {
+      const done = loadStorage(STORAGE_KEYS.COMPLETED_WEEKS, []);
+      if (Array.isArray(done)) {
+        state.completedWeeks = done.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 12);
+      }
+      state.selectedVoiceURI = loadStorage(STORAGE_KEYS.VOICE_URI, '') || '';
+      state.slowSpeed = Boolean(loadStorage(STORAGE_KEYS.SLOW_SPEED, false));
+    }
+
+    /* =====================================================================
+       3. ITALIAN AUDIO ENGINE (window.speechSynthesis, lang = 'it-IT')
+       ===================================================================== */
+    function isItalianVoice(voice) {
+      if (!voice) return false;
+      const lang = (voice.lang || '').trim();
+      const name = (voice.name || '').toLowerCase();
+      return (
+        /^it([-_]|$)/i.test(lang) ||
+        name.includes('italian') ||
+        name.includes('italiano')
+      );
+    }
+
+    function scoreItalianVoice(voice) {
+      let score = 0;
+      const lang = (voice.lang || '').toLowerCase();
+      const name = (voice.name || '').toLowerCase();
+      if (lang === 'it-it' || lang === 'it_it') score += 30;
+      else if (lang.startsWith('it')) score += 20;
+      if (name.includes('google')) score += 15;
+      if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 10;
+      if (name.includes('alice') || name.includes('luca') || name.includes('federica') || name.includes('elsa')) score += 6;
+      return score;
+    }
+
+    function refreshItalianVoices() {
+      const selectEl = document.getElementById('italian-voice-select');
+      const dotEl = document.getElementById('voice-status-dot');
+
+      if (!('speechSynthesis' in window)) {
+        state.italianVoices = [];
+        selectEl.innerHTML = '<option value="">Speech synthesis unavailable</option>';
+        dotEl.className = 'status-dot none';
+        showSpeechNotice('Your browser does not support Web Speech API audio. Phonetic guides are shown below each word.');
+        return;
+      }
+
+      const voices = window.speechSynthesis.getVoices() || [];
+      const itVoices = voices
+        .filter(isItalianVoice)
+        .sort((a, b) => scoreItalianVoice(b) - scoreItalianVoice(a));
+
+      state.italianVoices = itVoices;
+
+      if (itVoices.length > 0) {
+        const stillExists = itVoices.some(v => v.voiceURI === state.selectedVoiceURI);
+        if (!stillExists) {
+          state.selectedVoiceURI = itVoices[0].voiceURI;
+          saveStorage(STORAGE_KEYS.VOICE_URI, state.selectedVoiceURI);
+        }
+
+        selectEl.innerHTML = itVoices.map(v => {
+          const sel = v.voiceURI === state.selectedVoiceURI ? 'selected' : '';
+          return `<option value="${escapeAttr(v.voiceURI)}" ${sel}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`;
+        }).join('');
+
+        dotEl.className = 'status-dot ready';
+        dotEl.title = `Italian voice ready: ${itVoices[0].name}`;
+        showSpeechNotice('');
+      } else {
+        selectEl.innerHTML = '<option value="">No local Italian voice installed (uses it-IT fallback)</option>';
+        dotEl.className = 'status-dot none';
+        dotEl.title = 'No local Italian voice installed on this device';
+        showSpeechNotice('No local Italian (it-IT) voice is installed on this device. Audio will attempt lang="it-IT" via browser speech synthesis.');
+      }
+    }
+
+    function showSpeechNotice(msg) {
+      const box = document.getElementById('speech-notice-box');
+      const textEl = document.getElementById('speech-notice-text');
+      if (!msg || state.noticeDismissed) {
+        box.classList.remove('show');
+        return;
+      }
+      textEl.textContent = msg;
+      box.classList.add('show');
+    }
+
+    function closeSpeechNotice() {
+      state.noticeDismissed = true;
+      document.getElementById('speech-notice-box').classList.remove('show');
+    }
+
+    function reloadItalianVoices() {
+      state.noticeDismissed = false;
+      refreshItalianVoices();
+      if (state.italianVoices.length > 0) {
+        showToast(`Loaded ${state.italianVoices.length} Italian voice${state.italianVoices.length > 1 ? 's' : ''}`);
+      } else {
+        showToast('No local Italian system voices found; using it-IT fallback');
+      }
+    }
+
+    function handleVoiceChange(uri) {
+      state.selectedVoiceURI = uri;
+      saveStorage(STORAGE_KEYS.VOICE_URI, uri);
+      const v = state.italianVoices.find(item => item.voiceURI === uri);
+      if (v) {
+        showToast(`Italian voice set to ${v.name}`);
+      }
+    }
+
+    function togglePlaybackSpeed() {
+      state.slowSpeed = !state.slowSpeed;
+      saveStorage(STORAGE_KEYS.SLOW_SPEED, state.slowSpeed);
+      updateSpeedButtonUI();
+      showToast(state.slowSpeed ? 'Speed: Slow 0.65x' : 'Speed: Normal 0.92x');
+    }
+
+    function updateSpeedButtonUI() {
+      const btn = document.getElementById('speed-btn');
+      if (state.slowSpeed) {
+        btn.textContent = 'Slow 0.65x';
+        btn.classList.add('slow');
+      } else {
+        btn.textContent = 'Normal 0.92x';
+        btn.classList.remove('slow');
+      }
+    }
+
+    function clearActiveSpeaker() {
+      if (state.activeSpeakBtn) {
+        state.activeSpeakBtn.classList.remove('speaking');
+        state.activeSpeakBtn = null;
+      }
+    }
+
+    function speakItalianText(text, triggerBtn) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not supported in this browser.');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      clearActiveSpeaker();
+
+      if (state.italianVoices.length === 0) {
+        refreshItalianVoices();
+      }
+
+      const utter = new SpeechSynthesisUtterance(clean);
+      const chosenVoice =
+        state.italianVoices.find(v => v.voiceURI === state.selectedVoiceURI) ||
+        state.italianVoices[0] ||
+        null;
+
+      if (chosenVoice) {
+        utter.voice = chosenVoice;
+        utter.lang = chosenVoice.lang || 'it-IT';
+      } else {
+        utter.lang = 'it-IT';
+      }
+
+      utter.rate = state.slowSpeed ? 0.65 : 0.92;
+      utter.pitch = 1.0;
+
+      if (triggerBtn) {
+        state.activeSpeakBtn = triggerBtn;
+        triggerBtn.classList.add('speaking');
+      }
+
+      utter.onend = () => clearActiveSpeaker();
+      utter.onerror = () => {
+        clearActiveSpeaker();
+        showToast('Unable to play Italian audio in this browser context.');
+      };
+
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        clearActiveSpeaker();
+        showToast('Audio playback was blocked or unavailable.');
+      }
+    }
+
+    /* =====================================================================
+       4. WEEK SELECTION, COMPLETION & STUDY MODE RENDERING
+       ===================================================================== */
+    function getCurrentWeekWords() {
+      return VOCABULARY_240.filter(item => item.w === state.selectedWeek);
+    }
+
+    function buildDeckOrder(wordsLength, shuffle) {
+      const indices = Array.from({ length: wordsLength }, (_, i) => i);
+      if (shuffle) {
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+      }
+      return indices;
+    }
+
+    function selectWeek(weekNumber) {
+      state.selectedWeek = Number(weekNumber);
+      state.cardIndex = 0;
+      state.flipped = false;
+      const weekWords = getCurrentWeekWords();
+      state.deckOrder = buildDeckOrder(weekWords.length, state.shuffled);
+      renderWeekBar();
+      renderFlashcardView();
+      initWeekQuiz();
+      renderWeeklyWordListView();
+    }
+
+    function toggleWeekDone() {
+      const w = state.selectedWeek;
+      const idx = state.completedWeeks.indexOf(w);
+      if (idx >= 0) {
+        state.completedWeeks.splice(idx, 1);
+        showToast(`Week ${w} unmarked`);
+      } else {
+        state.completedWeeks.push(w);
+        showToast(`Week ${w} marked done!`);
+      }
+      saveStorage(STORAGE_KEYS.COMPLETED_WEEKS, state.completedWeeks);
+      renderWeekBar();
+    }
+
+    function renderWeekBar() {
+      const w = state.selectedWeek;
+      const weekWords = getCurrentWeekWords();
+
+      document.getElementById('active-week-badge').textContent = `Week ${w}`;
+      document.getElementById('active-week-heading').textContent = WEEK_FOCUS[w] || '';
+      document.getElementById('active-week-focus').textContent = `${weekWords.length} beginner words`;
+
+      const doneBtn = document.getElementById('mark-week-done-btn');
+      const isDone = state.completedWeeks.includes(w);
+      doneBtn.classList.toggle('is-done', isDone);
+      doneBtn.textContent = isDone ? `✓ Week ${w} Done` : 'Mark Week Done';
+
+      const selectEl = document.getElementById('week-select');
+      if (selectEl) {
+        let optionsHtml = '';
+        for (let num = 1; num <= 12; num++) {
+          const count = VOCABULARY_240.filter(item => item.w === num).length;
+          const isCompleted = state.completedWeeks.includes(num);
+          const prefix = isCompleted ? '✓ ' : '';
+          const selectedAttr = num === w ? 'selected' : '';
+          optionsHtml += `<option value="${num}" ${selectedAttr}>${prefix}Week ${num}: ${escapeHtml(WEEK_FOCUS[num])} (${count} words)</option>`;
+        }
+        selectEl.innerHTML = optionsHtml;
+        selectEl.value = String(w);
+      }
+
+      // Keep wordlist heading in sync
+      document.getElementById('wordlist-heading').textContent = `Week ${w} — ${WEEK_FOCUS[w]}`;
+      document.getElementById('wordlist-summary').textContent = `${weekWords.length} beginner words`;
+    }
+
+    function setStudyMode(mode) {
+      const normalized = (mode === 'quiz' || mode === 'wordlist') ? mode : 'flashcards';
+      state.studyMode = normalized;
+
+      const panels = [
+        { key: 'flashcards', btnId: 'mode-flashcards-btn', panelId: 'view-flashcards' },
+        { key: 'quiz',       btnId: 'mode-quiz-btn',       panelId: 'view-quiz' },
+        { key: 'wordlist',   btnId: 'mode-wordlist-btn',   panelId: 'view-list' }
+      ];
+
+      panels.forEach(({ key, btnId, panelId }) => {
+        const isActive = normalized === key;
+        const btn = document.getElementById(btnId);
+        const panel = document.getElementById(panelId);
+        if (btn) {
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        }
+        if (panel) {
+          panel.hidden = !isActive;
+          panel.classList.toggle('active', isActive);
+        }
+      });
+    }
+
+    function switchMode(mode) {
+      setStudyMode(mode);
+    }
+
+    /* =====================================================================
+       5. FLASHCARDS INTERACTIONS
+       ===================================================================== */
+    function getActiveFlashcardItem() {
+      const weekWords = getCurrentWeekWords();
+      if (!weekWords.length) return null;
+      const mappedIdx = state.deckOrder[state.cardIndex] ?? state.cardIndex;
+      return weekWords[mappedIdx] || weekWords[0];
+    }
+
+    function renderFlashcardView() {
+      const weekWords = getCurrentWeekWords();
+      const item = getActiveFlashcardItem();
+      if (!item) return;
+
+      const total = weekWords.length;
+      const posNum = state.cardIndex + 1;
+
+      document.getElementById('card-counter-text').textContent = `${posNum} / ${total}`;
+      document.getElementById('deck-progress-fill').style.width = `${(posNum / total) * 100}%`;
+
+      const shuffleBtn = document.getElementById('shuffle-btn');
+      shuffleBtn.textContent = state.shuffled ? 'Shuffle: On' : 'Shuffle: Off';
+      shuffleBtn.classList.toggle('shuffled', state.shuffled);
+
+      document.getElementById('front-week-pill').textContent = `Week ${item.w}`;
+      document.getElementById('back-week-pill').textContent = `Week ${item.w} • English`;
+
+      document.getElementById('front-italian').textContent = item.it;
+      document.getElementById('front-phonetic').textContent = `/${item.ph}/`;
+      document.getElementById('front-example-it').textContent = `"${item.exIt}"`;
+
+      document.getElementById('back-english').textContent = item.en;
+      document.getElementById('back-example-it').textContent = `"${item.exIt}"`;
+      document.getElementById('back-example-en').textContent = `"${item.exEn}"`;
+      document.getElementById('back-usage-note').textContent = `Usage note: ${item.note}`;
+
+      document.getElementById('flip-card').classList.toggle('is-flipped', state.flipped);
+    }
+
+    function flipCurrentCard() {
+      state.flipped = !state.flipped;
+      document.getElementById('flip-card').classList.toggle('is-flipped', state.flipped);
+    }
+
+    function goNextCard() {
+      const total = getCurrentWeekWords().length;
+      if (!total) return;
+      state.flipped = false;
+      state.cardIndex = (state.cardIndex + 1) % total;
+      renderFlashcardView();
+    }
+
+    function goPrevCard() {
+      const total = getCurrentWeekWords().length;
+      if (!total) return;
+      state.flipped = false;
+      state.cardIndex = (state.cardIndex - 1 + total) % total;
+      renderFlashcardView();
+    }
+
+    function toggleShuffleDeck() {
+      state.shuffled = !state.shuffled;
+      const total = getCurrentWeekWords().length;
+      state.deckOrder = buildDeckOrder(total, state.shuffled);
+      state.cardIndex = 0;
+      state.flipped = false;
+      renderFlashcardView();
+      showToast(state.shuffled ? 'Week deck shuffled' : 'Week deck in original order');
+    }
+
+    function speakCurrentWord(btnEl) {
+      const item = getActiveFlashcardItem();
+      if (!item) return;
+      speakItalianText(item.it, btnEl);
+    }
+
+    function speakCurrentSentence(btnEl) {
+      const item = getActiveFlashcardItem();
+      if (!item) return;
+      speakItalianText(item.exIt, btnEl);
+    }
+
+    /* =====================================================================
+       5B. QUIZ MODE ENGINE & RENDERING
+       ===================================================================== */
+    function setQuizDirection(dir) {
+      if (state.quiz.direction === dir) return;
+      state.quiz.direction = dir;
+      document.getElementById('dir-it-en-btn').classList.toggle('active', dir === 'it-to-en');
+      document.getElementById('dir-en-it-btn').classList.toggle('active', dir === 'en-to-it');
+      initWeekQuiz();
+    }
+
+    function initWeekQuiz() {
+      const weekWords = getCurrentWeekWords();
+      const shuffledIndices = buildDeckOrder(weekWords.length, true);
+      const dir = state.quiz.direction;
+
+      const questions = shuffledIndices.map(targetIdx => {
+        const target = weekWords[targetIdx];
+        const distractorPool = weekWords.filter((_, idx) => idx !== targetIdx);
+        const pickedDistractors = buildDeckOrder(distractorPool.length, true)
+          .slice(0, 3)
+          .map(i => distractorPool[i]);
+
+        const rawChoices = [target, ...pickedDistractors];
+        const choiceOrder = buildDeckOrder(rawChoices.length, true);
+        const options = choiceOrder.map(idx => {
+          const entry = rawChoices[idx];
+          return {
+            label: dir === 'it-to-en' ? entry.en : entry.it,
+            isCorrect: entry === target
+          };
+        });
+
+        return {
+          target,
+          options
+        };
+      });
+
+      state.quiz.questions = questions;
+      state.quiz.qIndex = 0;
+      state.quiz.score = 0;
+      state.quiz.streak = 0;
+      state.quiz.bestStreak = 0;
+      state.quiz.answered = false;
+      state.quiz.selectedOptionIdx = -1;
+      state.quiz.finished = false;
+
+      renderQuizView();
+    }
+
+    function restartWeekQuiz() {
+      initWeekQuiz();
+    }
+
+    function renderQuizView() {
+      const qState = state.quiz;
+      const total = qState.questions.length;
+      const w = state.selectedWeek;
+
+      document.getElementById('dir-it-en-btn').classList.toggle('active', qState.direction === 'it-to-en');
+      document.getElementById('dir-en-it-btn').classList.toggle('active', qState.direction === 'en-to-it');
+
+      const activeCard = document.getElementById('quiz-active-card');
+      const summaryCard = document.getElementById('quiz-summary-card');
+
+      if (qState.finished) {
+        activeCard.classList.add('hidden');
+        summaryCard.classList.remove('hidden');
+
+        document.getElementById('quiz-progress-chip').innerHTML = `Completed <strong>${total} / ${total}</strong>`;
+        document.getElementById('quiz-score-chip').innerHTML = `Score: <strong>${qState.score}</strong>`;
+        document.getElementById('quiz-streak-chip').innerHTML = `Best Streak: <strong>${qState.bestStreak}</strong>`;
+        document.getElementById('quiz-progress-fill').style.width = '100%';
+
+        const pct = total > 0 ? Math.round((qState.score / total) * 100) : 0;
+        document.getElementById('summary-pct').textContent = `${pct}%`;
+        document.getElementById('summary-frac').textContent = `${qState.score} / ${total}`;
+        document.getElementById('summary-heading').textContent = `Week ${w} Quiz Complete!`;
+
+        let praise = 'Ottimo lavoro! Keep practicing to lock in every phrase.';
+        if (pct === 100) praise = 'Perfetto! You answered all 20 words accurately.';
+        else if (pct >= 80) praise = 'Molto bene! Strong command of this week’s vocabulary.';
+        document.getElementById('summary-sub').textContent = `${praise} Best streak: ${qState.bestStreak}.`;
+        return;
+      }
+
+      activeCard.classList.remove('hidden');
+      summaryCard.classList.add('hidden');
+
+      const currentQ = qState.questions[qState.qIndex];
+      if (!currentQ) return;
+
+      const qNum = qState.qIndex + 1;
+      document.getElementById('quiz-progress-chip').innerHTML = `Question <strong>${qNum} / ${total}</strong>`;
+      document.getElementById('quiz-score-chip').innerHTML = `Score: <strong>${qState.score}</strong>`;
+      document.getElementById('quiz-streak-chip').innerHTML = `Streak: <strong>${qState.streak}</strong>`;
+      document.getElementById('quiz-progress-fill').style.width = `${(qNum / total) * 100}%`;
+
+      document.getElementById('quiz-week-pill').textContent = `Week ${w} Quiz`;
+
+      const audioBtn = document.getElementById('quiz-audio-btn');
+      const audioLabel = document.getElementById('quiz-audio-label');
+
+      if (qState.direction === 'it-to-en') {
+        document.getElementById('quiz-prompt-kicker').textContent = 'Select the correct English meaning';
+        document.getElementById('quiz-prompt-word').textContent = currentQ.target.it;
+        document.getElementById('quiz-prompt-sub').textContent = `/${currentQ.target.ph}/`;
+        audioBtn.classList.remove('hidden');
+        audioLabel.textContent = 'Hear Word';
+      } else {
+        document.getElementById('quiz-prompt-kicker').textContent = 'Select the matching Italian word or phrase';
+        document.getElementById('quiz-prompt-word').textContent = currentQ.target.en;
+        document.getElementById('quiz-prompt-sub').textContent = currentQ.target.note;
+        if (qState.answered) {
+          audioBtn.classList.remove('hidden');
+          audioLabel.textContent = 'Hear Answer';
+        } else {
+          audioBtn.classList.add('hidden');
+        }
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsGrid = document.getElementById('quiz-options-grid');
+      optionsGrid.innerHTML = currentQ.options.map((opt, idx) => {
+        let cls = 'quiz-option-btn';
+        if (qState.answered) {
+          if (opt.isCorrect) cls += ' is-correct';
+          else if (idx === qState.selectedOptionIdx) cls += ' is-wrong';
+        }
+        const disabledAttr = qState.answered ? 'disabled' : '';
+        return `
+          <button type="button" class="${cls}" ${disabledAttr} onclick="submitQuizAnswer(${idx})">
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${escapeHtml(opt.label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const feedbackPanel = document.getElementById('quiz-feedback-panel');
+      const nextRow = document.getElementById('quiz-next-row');
+
+      if (qState.answered) {
+        const picked = currentQ.options[qState.selectedOptionIdx];
+        const wasRight = picked && picked.isCorrect;
+
+        feedbackPanel.className = `quiz-feedback-panel ${wasRight ? 'correct' : 'wrong'}`;
+        document.getElementById('quiz-feedback-title').textContent = wasRight
+          ? `Corretto! "${currentQ.target.it}" = ${currentQ.target.en}`
+          : `Not quite — "${currentQ.target.it}" means "${currentQ.target.en}"`;
+        document.getElementById('quiz-feedback-ex').innerHTML =
+          `<em>"${escapeHtml(currentQ.target.exIt)}"</em> &mdash; ${escapeHtml(currentQ.target.exEn)}`;
+
+        nextRow.classList.remove('hidden');
+        document.getElementById('quiz-next-btn').textContent =
+          qState.qIndex + 1 >= total ? 'See Quiz Results →' : 'Next Question →';
+      } else {
+        feedbackPanel.className = 'quiz-feedback-panel hidden';
+        nextRow.classList.add('hidden');
+      }
+    }
+
+    function submitQuizAnswer(optionIdx) {
+      const qState = state.quiz;
+      if (qState.answered) return;
+      const currentQ = qState.questions[qState.qIndex];
+      if (!currentQ) return;
+
+      qState.answered = true;
+      qState.selectedOptionIdx = optionIdx;
+
+      const chosen = currentQ.options[optionIdx];
+      if (chosen && chosen.isCorrect) {
+        qState.score += 1;
+        qState.streak += 1;
+        if (qState.streak > qState.bestStreak) {
+          qState.bestStreak = qState.streak;
+        }
+      } else {
+        qState.streak = 0;
+      }
+
+      renderQuizView();
+    }
+
+    function advanceQuizQuestion() {
+      const qState = state.quiz;
+      if (!qState.answered) return;
+
+      if (qState.qIndex + 1 >= qState.questions.length) {
+        qState.finished = true;
+      } else {
+        qState.qIndex += 1;
+        qState.answered = false;
+        qState.selectedOptionIdx = -1;
+      }
+      renderQuizView();
+    }
+
+    function speakQuizTarget(btnEl) {
+      const currentQ = state.quiz.questions[state.quiz.qIndex];
+      if (!currentQ) return;
+      speakItalianText(currentQ.target.it, btnEl);
+    }
+
+    /* =====================================================================
+       6. WEEKLY WORD LIST VIEW
+       ===================================================================== */
+    function renderWeeklyWordListView() {
+      const weekWords = getCurrentWeekWords();
+      const grid = document.getElementById('weekly-word-grid');
+
+      grid.innerHTML = weekWords.map((item, idx) => `
+        <article class="word-item-card">
+          <div>
+            <div class="word-item-top">
+              <div>
+                <h3 class="word-item-it">${idx + 1}. ${escapeHtml(item.it)}</h3>
+                <div class="word-item-phonetic">/${escapeHtml(item.ph)}/</div>
+              </div>
+              <button
+                type="button"
+                class="audio-pill-btn"
+                data-speak="${escapeAttr(item.it)}"
+                onclick="speakItalianText(this.dataset.speak, this)"
+                title="Pronounce ${escapeAttr(item.it)}"
+              >
+                <span>&#128266;</span>
+                <span>Listen</span>
+              </button>
+            </div>
+            <p class="word-item-en">${escapeHtml(item.en)}</p>
+            <p class="word-item-note">${escapeHtml(item.note)}</p>
+          </div>
+
+          <div class="word-item-sentence">
+            <div class="word-item-sentence-row">
+              <p class="word-item-ex-it">"${escapeHtml(item.exIt)}"</p>
+              <button
+                type="button"
+                class="sentence-listen-btn"
+                data-speak="${escapeAttr(item.exIt)}"
+                onclick="speakItalianText(this.dataset.speak, this)"
+                title="Pronounce example sentence"
+              >
+                <span>&#128266;</span>
+                <span>Sentence</span>
+              </button>
+            </div>
+            <p class="word-item-ex-en">"${escapeHtml(item.exEn)}"</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* =====================================================================
+       7. KEYBOARD SHORTCUTS & HELPERS
+       ===================================================================== */
+    function showToast(msg) {
+      const host = document.getElementById('toast-host');
+      const div = document.createElement('div');
+      div.className = 'toast-banner';
+      div.textContent = msg;
+      host.appendChild(div);
+      setTimeout(() => div.remove(), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, '&#96;');
+    }
+
+    function bindEvents() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => refreshItalianVoices();
+        let attempts = 0;
+        const poll = setInterval(() => {
+          attempts += 1;
+          refreshItalianVoices();
+          if (state.italianVoices.length > 0 || attempts >= 10) {
+            clearInterval(poll);
+          }
+        }, 300);
+      }
+
+      document.getElementById('flip-scene').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          flipCurrentCard();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (state.studyMode !== 'flashcards') return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag === 'SELECT') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipCurrentCard();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goNextCard();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goPrevCard();
+        } else if (e.key === 'w' || e.key === 'W') {
+          e.preventDefault();
+          const btn = document.getElementById(state.flipped ? 'back-word-audio' : 'front-word-audio');
+          speakCurrentWord(btn);
+        } else if (e.key === 'e' || e.key === 'E') {
+          e.preventDefault();
+          const btn = document.getElementById(state.flipped ? 'back-sentence-audio' : 'front-sentence-audio');
+          speakCurrentSentence(btn);
+        }
+      });
+    }
+
+    function bootApp() {
+      initStateFromStorage();
+      updateSpeedButtonUI();
+      refreshItalianVoices();
+      state.deckOrder = buildDeckOrder(getCurrentWeekWords().length, false);
+      setStudyMode(state.studyMode);
+      renderWeekBar();
+      renderFlashcardView();
+      initWeekQuiz();
+      renderWeeklyWordListView();
+      bindEvents();
+    }
+
+    window.addEventListener('DOMContentLoaded', bootApp);
+  </script>
+</body>
+</html>
